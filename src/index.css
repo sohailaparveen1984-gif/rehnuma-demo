@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Backgrounds */
+  --bg-primary: #B0B2B4;       /* Cool Silver Grey */
+  --bg-dark: #141416;          /* Obsidian Black */
+
+  /* Text */
+  --text-primary: #FFFFFF;     /* Pure White */
+  --text-dark: #141416;        /* Obsidian Black (for green buttons) */
+
+  /* Accents */
+  --accent-primary: #B7838B;   /* Dusty Mauve Pink (CTAs & highlights) */
+  --accent-secondary: #B7838B; /* Dusty Mauve Pink (subtle details) */
+
+  /* Borders & Lines */
+  --border-light: rgba(255, 255, 255, 0.3);
+  --border-dark: rgba(20, 20, 22, 0.2);
+}
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+
+  --color-silver: #B0B2B4;
+  --color-obsidian: #141416;
+  --color-obsidian-soft: #1b1b1e;
+  --color-obsidian-elevated: #222226;
+  --color-pure: #FFFFFF;
+  --color-cyber: #B7838B;
+  --color-mauve: #B7838B;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    overflow-x: clip;
+    min-height: 100svh;
+    letter-spacing: 0.006em;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.88) sepia(0.25) hue-rotate(310deg);
+    cursor: pointer;
+  }
+}
+
+/* Subtle continuous ambient atmospheric drift */
+@keyframes ambientDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(-2%, 2.5%, 0) scale(1.06);
+    opacity: 0.56;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.42;
+  }
+}
+
+@keyframes ambientDriftAlt {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(2.5%, -2%, 0) scale(1.08);
+    opacity: 0.44;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.28;
+  }
+}
+
+@keyframes routeEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes wordRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes ecgSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.ambient-layer-green {
+  animation: ambientDrift 18s ease-in-out infinite;
+}
+
+.ambient-layer-mauve {
+  animation: ambientDriftAlt 23s ease-in-out infinite;
+}
+
+.route-transition {
+  animation: routeEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.word-reveal {
+  display: inline-block;
+  animation: wordRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ecg-sweep {
+  animation: ecgSweep 7s linear infinite;
+}
+
+/* Scrollbar styling for doctors horizontal carousel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom cursor enabled only on fine-pointer desktop devices */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active input,
+  body.custom-cursor-active select,
+  body.custom-cursor-active textarea,
+  body.custom-cursor-active [role="button"] {
+    cursor: none !important;
+  }
+}
+
+@keyframes touchRipple {
+  0% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.4);
+  }
+}
+
+.touch-ripple {
+  position: fixed;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(183, 131, 139, 0.9);
+  background: radial-gradient(circle, rgba(183, 131, 139, 0.28), transparent 68%);
+  pointer-events: none;
+  animation: touchRipple 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ambient-layer-green,
+  .ambient-layer-mauve,
+  .route-transition,
+  .word-reveal,
+  .ecg-sweep,
+  .touch-ripple {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
