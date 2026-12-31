@@ -6,19 +6,21 @@ function SectionFallback({ resetErrorBoundary }: FallbackProps) {
   return (
     <div
       role="alert"
-      className="mx-auto my-10 max-w-2xl border border-[#B7838B]/50 bg-[#1b1b1e] p-7 text-center"
+      className="medical-card mx-auto my-10 max-w-2xl p-7 text-center"
     >
-      <AlertTriangle className="mx-auto h-6 w-6 text-[#B7838B]" />
-      <h2 className="mt-3 font-display text-2xl font-medium text-[#FFFFFF]">
+      <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#E8F4F8] text-[#489FB5]">
+        <AlertTriangle className="h-6 w-6" />
+      </div>
+      <h2 className="mt-4 font-display text-2xl font-semibold text-[#1A2530]">
         This section encountered an issue
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-[#B0B2B4]">
+      <p className="mt-2 text-sm leading-relaxed text-[#5A6B7C]">
         The rest of the website is still available. Try reloading this section below or call our 24x7 desk for immediate assistance.
       </p>
       <button
         type="button"
         onClick={resetErrorBoundary}
-        className="mt-5 inline-flex min-h-[42px] items-center gap-2 border border-[#B7838B] bg-[#B7838B] px-5 py-2 text-sm font-semibold text-[#141416] transition-colors hover:bg-[#C998A0]"
+        className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#489FB5] px-6 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#358399]"
       >
         <RotateCcw className="h-4 w-4" />
         Try again
@@ -31,20 +33,22 @@ function AppFallback({ resetErrorBoundary }: FallbackProps) {
   return (
     <div
       role="alert"
-      className="flex min-h-screen items-center justify-center bg-[#141416] px-5 text-[#FFFFFF]"
+      className="flex min-h-screen items-center justify-center bg-[#F0F7FA] px-5 text-[#1A2530]"
     >
-      <div className="max-w-md border border-[rgba(255,255,255,0.3)] bg-[#1b1b1e] p-8 text-center">
-        <AlertTriangle className="mx-auto h-7 w-7 text-[#B7838B]" />
-        <h1 className="mt-4 font-display text-3xl font-medium">
+      <div className="medical-card max-w-md p-8 text-center">
+        <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#E8F4F8] text-[#489FB5]">
+          <AlertTriangle className="h-7 w-7" />
+        </div>
+        <h1 className="mt-4 font-display text-3xl font-semibold text-[#1A2530]">
           Rehnuma Cosmos Hospital
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-[#B0B2B4]">
+        <p className="mt-3 text-sm leading-relaxed text-[#5A6B7C]">
           Something interrupted the page display. Your device is safe—tap below to reload cleanly, or call +91 94576 05483 for 24x7 care.
         </p>
         <button
           type="button"
           onClick={resetErrorBoundary}
-          className="mt-6 inline-flex min-h-[44px] items-center gap-2 border border-[#B7838B] bg-[#B7838B] px-6 py-2.5 text-sm font-semibold text-[#141416] transition-colors hover:bg-[#C998A0]"
+          className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#489FB5] px-6 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#358399]"
         >
           <RotateCcw className="h-4 w-4" />
           Reload view

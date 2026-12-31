@@ -213,7 +213,7 @@ export function ExpandableActionBar({
           role="toolbar"
           aria-label="Quick hospital actions"
           className={cn(
-            "relative inline-flex max-w-full items-center overflow-x-auto no-scrollbar rounded-full border border-[rgba(255,255,255,0.28)] bg-[#141416]/90 shadow-[0_20px_50px_rgba(0,0,0,0.6)] backdrop-blur-xl",
+            "relative inline-flex max-w-full items-center overflow-x-auto no-scrollbar rounded-full border border-[rgba(255,255,255,0.9)] bg-[rgba(255,255,255,0.86)] shadow-[0_12px_32px_rgba(26,37,48,0.12)] backdrop-blur-[12px]",
             SIZE_CLASS[size],
             classNames?.track,
           )}
@@ -244,9 +244,9 @@ export function ExpandableActionBar({
                 whileTap={reduce || item.disabled ? undefined : { scale: 0.96 }}
                 transition={ITEM_TRANSITION}
                 className={cn(
-                  "relative isolate inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-medium text-[#B0B2B4] outline-none transition-[color,background-color] duration-150 ease-out",
-                  "hover:text-[#FFFFFF] focus-visible:text-[#FFFFFF] focus-visible:ring-2 focus-visible:ring-[#B7838B] disabled:pointer-events-none disabled:opacity-40",
-                  isHighlighted && "text-[#FFFFFF]",
+                  "relative isolate inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-medium text-[#5A6B7C] outline-none transition-[color,background-color] duration-150 ease-out",
+                  "hover:text-[#1A2530] focus-visible:text-[#1A2530] focus-visible:ring-2 focus-visible:ring-[#489FB5] disabled:pointer-events-none disabled:opacity-40",
+                  isHighlighted && "text-[#1A2530]",
                   ITEM_SIZE_CLASS[size],
                   classNames?.item,
                   isActive && cn("text-[#FFFFFF]", classNames?.activeItem),
@@ -259,8 +259,8 @@ export function ExpandableActionBar({
                     className={cn(
                       "absolute inset-0 -z-10 rounded-full",
                       isActive
-                        ? "bg-[#B7838B]/28 border border-[#B7838B]/60"
-                        : "bg-[rgba(255,255,255,0.09)]",
+                        ? "bg-[#489FB5] shadow-[0_4px_12px_rgba(72,159,181,0.3)]"
+                        : "bg-[#E8F4F8]",
                     )}
                   />
                 ) : null}
@@ -275,7 +275,7 @@ export function ExpandableActionBar({
                     <span
                       className={cn(
                         "inline-flex shrink-0 items-center justify-center",
-                        isActive && "text-[#B7838B]",
+                        isActive && "text-[#FFFFFF]",
                         ICON_SIZE_CLASS[size],
                         classNames?.icon,
                       )}
@@ -321,7 +321,7 @@ export function ExpandableActionBar({
                         }}
                         transition={LABEL_TRANSITION}
                         className={cn(
-                          "hidden overflow-hidden whitespace-nowrap text-[10px] text-[#B0B2B4] sm:inline-block",
+                          "hidden overflow-hidden whitespace-nowrap text-[10px] text-[#5A6B7C] sm:inline-block",
                           classNames?.shortcut,
                         )}
                       >
@@ -332,7 +332,7 @@ export function ExpandableActionBar({
                     {item.badge ? (
                       <span
                         className={cn(
-                          "ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#B7838B] px-1 text-[10px] font-semibold leading-none text-[#141416]",
+                          "ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#489FB5] px-1 text-[10px] font-bold leading-none text-[#FFFFFF]",
                           !isExpanded && "absolute right-0.5 top-0.5 ml-0",
                           classNames?.badge,
                         )}

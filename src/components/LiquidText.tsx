@@ -84,106 +84,106 @@ void main() {
   vec2 uv = vec2(v_uv.x, 1.0 - v_uv.y);
   vec2 px = uv * u_resolution;
 
-  // Sample base soft field to measure ink proximity for Gaussian velocity warp
-  float softBase = texture(u_sdf, uv).g;
-  float glyphDistBase = (0.5 - softBase) * u_spread;
-
-  // Gaussian velocity-based UV warp concentrated around the leading droplet
-  float warpMask = 0.0;
+  // Smooth velocity-driven liquid lens warp around the leading droplet
+  float headFactor = 0.0;
+  vec2 warpOffset = vec2(0.0);
   if (u_blobCount > 0) {
-    float dHead = length(px - u_blobs[0].xy);
-    float warpRadius = max(u_blobs[0].z * 3.8, 28.0);
-    warpMask = exp(-(dHead * dHead) / (2.0 * warpRadius * warpRadius));
-  }
-  vec2 warpOffset = clamp(u_headVel * 0.018, vec2(-18.0), vec2(18.0)) * warpMask / u_resolution;
-  vec2 warpedUv = clamp(uv - warpOffset, vec2(0.0), vec2(1.0));
+    vec2 toHead = px - u_blobs[0].xy;
+    float headDist = length(toHead);
+    float wr = max(u_blobs[0].z * 4.4, 36.0);
+    headFactor = exp(-(headDist * headDist) / (2.0 * wr * wr));
 
+    float breathe = sin(u_time * 1.9 + uv.x * 5.0) * 0.65;
+    vec2 velPull = clamp(u_headVel * 0.011, vec2(-8.0), vec2(8.0));
+    vec2 radialPull = headDist > 0.001
+      ? (toHead / headDist) * (1.8 + breathe) * headFactor * (0.35 + 0.65 * u_active)
+      : vec2(0.0);
+    warpOffset = (velPull * headFactor + radialPull) / u_resolution;
+  }
+
+  vec2 warpedUv = clamp(uv - warpOffset, vec2(0.0), vec2(1.0));
   vec4 tex = texture(u_sdf, warpedUv);
   float hardSdf = (0.5 - tex.r) * u_spread;
   float softSdf = (0.5 - tex.g) * u_spread;
   float wordMask = tex.b;
 
-  // Smooth-min union of trailing liquid metaball blobs
+  // Smooth metaball liquid chain merging seamlessly with the typography
   float blobField = 1e4;
-  float kSmooth = max(10.0, u_spread * 0.72);
+  float kBlob = max(10.0, u_spread * 0.85);
   for (int i = 0; i < 10; i++) {
     if (i >= u_blobCount) break;
     vec4 b = u_blobs[i];
-    // Slightly subtler bead radius while idling; expands gently during pointer pull
-    float rScale = mix(0.68, 1.0, u_active);
-    float db = length(px - b.xy) - (b.z * rScale);
-    blobField = smin(blobField, db, kSmooth * 0.78);
+    if (b.w < 0.5) continue;
+    float chainT = float(i) / max(1.0, float(u_blobCount - 1));
+    float pulse = 1.0 + 0.05 * sin(u_time * 2.6 - float(i) * 0.85);
+    float radius = b.z * mix(0.62, 1.02, u_active) * (1.0 - chainT * 0.24) * pulse;
+    float d = length(px - b.xy) - max(radius, 0.5);
+    blobField = smin(blobField, d, kBlob);
   }
 
-  // Keep detached blobs closely tethered to glyphs while idle, freeing smoothly on pointer pull
-  float blobBlend = smoothstep(u_spread * 1.4, -u_spread * 0.35, min(softSdf, glyphDistBase)) * (0.42 + 0.58 * u_active);
-  float effectiveBlob = mix(blobField + 26.0, blobField, clamp(blobBlend + 0.25 * u_active, 0.0, 1.0));
+  // Keep resting letters crisp while droplets pull smoothly from the nearest edges
+  float nearGlyph = smoothstep(u_spread * 1.9, -u_spread * 0.15, softSdf);
+  float tether = clamp(max(nearGlyph, u_active * 0.92), 0.0, 1.0);
+  float effectiveBlob = mix(blobField + 22.0, blobField, tether);
 
-  float liquidDist = smin(hardSdf, effectiveBlob, kSmooth * 0.72);
+  float kMerge = mix(max(3.5, u_spread * 0.34), max(9.5, u_spread * 0.78), u_active * 0.65 + headFactor * 0.35);
+  float liquidDist = smin(hardSdf, effectiveBlob, kMerge);
 
-  // Derivative-based crisp anti-aliased edge
-  float aa = max(fwidth(liquidDist), 0.75);
+  // Screen-space derivatives computed before discard for crisp anti-aliasing & smooth bevel
+  float aa = max(fwidth(liquidDist), 0.72);
+  float ddx = dFdx(liquidDist);
+  float ddy = dFdy(liquidDist);
   float alpha = 1.0 - smoothstep(-aa, aa, liquidDist);
-
   if (alpha < 0.004) {
     discard;
   }
 
-  // Gradient-based wet circular bevel surface normal
-  vec2 eps = vec2(1.5 / u_resolution.x, 1.5 / u_resolution.y);
+  // Rounded glossy liquid surface normal blending glyph SDF bevel with metaball curvature
+  vec2 eps = vec2(1.4 / u_resolution.x, 1.4 / u_resolution.y);
   float sxp = (0.5 - texture(u_sdf, clamp(warpedUv + vec2(eps.x, 0.0), 0.0, 1.0)).g) * u_spread;
   float sxm = (0.5 - texture(u_sdf, clamp(warpedUv - vec2(eps.x, 0.0), 0.0, 1.0)).g) * u_spread;
   float syp = (0.5 - texture(u_sdf, clamp(warpedUv + vec2(0.0, eps.y), 0.0, 1.0)).g) * u_spread;
   float sym = (0.5 - texture(u_sdf, clamp(warpedUv - vec2(0.0, eps.y), 0.0, 1.0)).g) * u_spread;
 
-  vec2 grad = vec2(sxp - sxm, syp - sym);
-  if (u_blobCount > 0) {
-    vec2 toHead = px - u_blobs[0].xy;
-    float dH = length(toHead);
-    float rH = max(u_blobs[0].z * 1.6, 12.0);
-    float wH = exp(-(dH * dH) / (2.0 * rH * rH)) * (0.7 + 0.75 * u_active);
-    grad += normalize(toHead + vec2(0.0001)) * wH * 2.1;
-  }
+  float blobWeight = smoothstep(-1.5, 2.5, hardSdf - liquidDist);
+  vec2 sdfGrad = vec2(sxp - sxm, syp - sym) * 0.5;
+  vec2 metaGrad = clamp(vec2(ddx, ddy) * 1.4, vec2(-2.5), vec2(2.5));
+  vec2 grad = mix(sdfGrad, metaGrad, blobWeight * 0.75);
 
-  float bevelWidth = max(4.5, u_spread * 0.45);
+  float bevelWidth = max(4.2, u_spread * 0.44);
   float depth = clamp(-liquidDist / bevelWidth, 0.0, 1.0);
   float slopeZ = sqrt(max(0.08, 1.0 - (1.0 - depth) * (1.0 - depth)));
-  vec3 normal = normalize(vec3(grad * 0.48, max(0.35, slopeZ * 2.3)));
+  vec3 normal = normalize(vec3(grad, max(0.38, slopeZ * 2.6)));
 
-  // Directional diffuse + sharp Blinn-Phong specular highlight
-  vec3 lightDir = normalize(vec3(-0.38, -0.52, 0.76));
+  // Soft overhead studio lighting for a clean fluid glass-ink sheen
+  vec3 lightDir = normalize(vec3(-0.38, -0.56, 0.74));
+  vec3 fillDir = normalize(vec3(0.52, 0.34, 0.78));
   vec3 viewDir = vec3(0.0, 0.0, 1.0);
   vec3 halfVec = normalize(lightDir + viewDir);
+  vec3 halfFill = normalize(fillDir + viewDir);
 
   float diff = clamp(dot(normal, lightDir), 0.0, 1.0);
-  float spec = pow(max(dot(normal, halfVec), 0.0), 52.0);
+  float spec = pow(max(dot(normal, halfVec), 0.0001), 46.0);
+  float specFill = pow(max(dot(normal, halfFill), 0.0001), 24.0);
+  float fresnel = pow(max(1.0 - max(dot(normal, viewDir), 0.0), 0.0001), 2.5);
 
-  // Subtle warm amber rim sheen — softened automatically for dark ink
-  float fresnel = pow(1.0 - max(dot(normal, viewDir), 0.0), 2.7);
-  float rimStrength = mix(0.12, 0.46, smoothstep(0.06, 0.55, u_inkLuminance));
-  vec3 warmAmber = vec3(1.0, 0.80, 0.52);
-
-  // Base ink color + optional subtle gradient tint across the final word
+  // Preserve crisp heading color & optional last-word tint, with fluid teal reflection in droplets
   vec3 baseInk = u_color;
   if (u_hasLastWord > 0.5) {
-    float wordGrad = clamp(wordMask * mix(0.32, 0.92, smoothstep(0.0, 0.7, uv.x)), 0.0, 1.0);
-    baseInk = mix(u_color, u_lastWordTint, wordGrad * 0.55);
+    float wordGrad = clamp(wordMask * mix(0.35, 0.96, smoothstep(0.0, 0.7, uv.x)), 0.0, 1.0);
+    baseInk = mix(u_color, u_lastWordTint, wordGrad);
   }
 
-  // Pull-away accent tint wherever liquid stretches past the base glyph edge
-  float stretchAway = smoothstep(-0.2, 4.0, hardSdf) * (1.0 - smoothstep(-1.5, 2.0, effectiveBlob));
-  float beadAccent = exp(-pow(max(blobField, 0.0) / max(u_spread * 0.55, 5.0), 2.0)) * (0.14 + 0.52 * u_active);
-  float accentMix = clamp(stretchAway * 0.78 + beadAccent * 0.55, 0.0, 0.82);
-  baseInk = mix(baseInk, u_accent, accentMix);
+  float dropletMix = clamp(smoothstep(-0.4, 2.2, hardSdf) * 0.75 + headFactor * 0.25 * u_active, 0.0, 1.0);
+  vec3 liquidTint = mix(baseInk, u_accent, dropletMix * 0.42);
 
-  // Wet bevel lighting balanced to preserve crisp ink legibility
   float ambient = mix(0.86, 0.76, smoothstep(0.05, 0.6, u_inkLuminance));
-  vec3 lit = baseInk * (ambient + (1.0 - ambient) * (0.45 + 0.55 * diff));
-  lit += u_highlight * spec * mix(0.36, 0.72, smoothstep(0.05, 0.6, u_inkLuminance));
-  lit += warmAmber * fresnel * rimStrength * 0.32;
+  vec3 lit = liquidTint * (ambient + (1.0 - ambient) * (0.45 + 0.55 * diff));
 
-  float pulse = 0.05 * sin(u_time * 1.9 + uv.x * 5.0);
-  lit += u_highlight * max(0.0, pulse) * (0.25 + 0.75 * warpMask);
+  vec3 sheenColor = mix(u_highlight, vec3(1.0), 0.45);
+  lit += sheenColor * spec * (0.38 + 0.42 * dropletMix);
+  lit += u_highlight * specFill * (0.16 + 0.26 * dropletMix);
+  lit += mix(u_accent, u_highlight, 0.55) * fresnel * (0.24 + 0.34 * dropletMix);
 
   fragColor = vec4(clamp(lit, 0.0, 1.0), alpha);
 }
@@ -417,9 +417,9 @@ function generatePackedSdf(params: {
 
 export function LiquidText({
   text,
-  color = '#FFF8F3',
-  highlight = '#FFE0B2',
-  accentColor = '#FF9E00',
+  color = '#1A2530',
+  highlight = '#C4E4EC',
+  accentColor = '#489FB5',
   lastWordTint,
   viscosity = 0.52,
   blobRadius,
@@ -930,7 +930,7 @@ export function LiquidText({
     lineHeight,
     textAlign: align,
     whiteSpace: singleLine ? 'nowrap' : undefined,
-    textShadow: dropShadow ? '0 8px 24px rgba(0, 0, 0, 0.35)' : undefined,
+    textShadow: dropShadow ? '0 8px 20px rgba(26, 37, 48, 0.14)' : undefined,
   };
 
   const renderFallbackText = () => {
@@ -979,7 +979,7 @@ export function LiquidText({
         ref={canvasRef}
         aria-hidden="true"
         style={{
-          filter: dropShadow ? 'drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35))' : undefined,
+          filter: dropShadow ? 'drop-shadow(0 8px 18px rgba(26, 37, 48, 0.14))' : undefined,
         }}
         className={`pointer-events-none absolute z-10 ${
           glReady ? 'opacity-100' : 'opacity-0'

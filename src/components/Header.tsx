@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { LiquidText } from './LiquidText';
-import { HOSPITAL_INFO, IMAGES, RouteId, ROUTES } from '../data/hospital';
+import { MedicalCrossLogo } from './MedicalIcons';
+import { HOSPITAL_INFO, RouteId, ROUTES } from '../data/hospital';
 
 interface HeaderProps {
   currentRoute: RouteId;
@@ -65,38 +66,34 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
   const isMoreActive = MORE_NAV.some((item) => item.id === currentRoute);
 
   return (
-    <header
-      className={`sticky top-0 z-50 border-b transition-colors duration-200 ${
-        scrolled
-          ? 'border-[rgba(255,255,255,0.3)] bg-[#141416]/94 backdrop-blur-md'
-          : 'border-[rgba(255,255,255,0.2)] bg-[#141416]/84 backdrop-blur-sm'
-      }`}
-    >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-5 sm:px-8">
+    <header className="sticky top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      <div
+        className={`mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 rounded-full border border-[rgba(255,255,255,0.9)] px-4 transition-all duration-200 sm:gap-6 sm:px-6 ${
+          scrolled
+            ? 'bg-[rgba(255,255,255,0.92)] shadow-[0_12px_32px_rgba(26,37,48,0.09)] backdrop-blur-[12px]'
+            : 'bg-[rgba(255,255,255,0.82)] shadow-[0_8px_24px_rgba(26,37,48,0.06)] backdrop-blur-[12px]'
+        }`}
+      >
         <a
           href="#home"
           onClick={(e) => handleLinkClick('home', e)}
-          className="font-display inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 text-lg font-medium tracking-tight text-[#FFFFFF] transition-colors hover:text-[#B7838B] sm:text-xl"
+          className="font-display inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-lg font-semibold tracking-tight text-[#1A2530] transition-colors hover:text-[#358399] sm:text-xl"
         >
-          <img
-            src={IMAGES.logo}
-            alt="Rehnuma Cosmos Hospital logo"
-            className="h-9 w-9 shrink-0 border border-[rgba(255,255,255,0.22)] bg-[#FFFFFF] object-contain p-0.5"
-          />
+          <MedicalCrossLogo className="h-9 w-9" />
           <LiquidText
             text={HOSPITAL_INFO.shortName}
-            color="#FFFFFF"
-            highlight="#F5E6E8"
-            accentColor="#B7838B"
-            lastWordTint="#B7838B"
+            color="#1A2530"
+            highlight="#C4E4EC"
+            accentColor="#489FB5"
+            lastWordTint="#489FB5"
             viscosity={0.5}
-            blobRadius={3.2}
+            blobRadius={3.0}
             trailLength={5}
             singleLine
             compact
             inline
             priority
-            textClassName="font-display font-medium tracking-tight"
+            textClassName="font-display font-semibold tracking-tight"
           />
         </a>
 
@@ -111,16 +108,16 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={(e) => handleLinkClick(item.id, e)}
-                className={`relative whitespace-nowrap shrink-0 py-1 text-sm font-medium transition-colors ${
+                className={`relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors ${
                   active
-                    ? 'text-[#B7838B]'
-                    : 'text-[#B0B2B4] hover:text-[#FFFFFF]'
+                    ? 'font-semibold text-[#489FB5]'
+                    : 'text-[#1A2530] hover:text-[#489FB5]'
                 }`}
               >
                 {item.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-0 -bottom-0.5 h-px bg-[#B7838B] transition-transform duration-200 origin-left ${
+                  className={`absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-[#489FB5] transition-transform duration-200 ${
                     active ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
@@ -134,10 +131,10 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
               aria-expanded={moreOpen}
               aria-haspopup="menu"
               onClick={() => setMoreOpen((prev) => !prev)}
-              className={`flex items-center gap-1 whitespace-nowrap shrink-0 py-1 text-sm font-medium transition-colors ${
+              className={`flex shrink-0 items-center gap-1 whitespace-nowrap py-1 text-sm font-medium transition-colors ${
                 isMoreActive || moreOpen
-                  ? 'text-[#B7838B]'
-                  : 'text-[#B0B2B4] hover:text-[#FFFFFF]'
+                  ? 'font-semibold text-[#489FB5]'
+                  : 'text-[#1A2530] hover:text-[#489FB5]'
               }`}
             >
               More
@@ -151,7 +148,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
             {moreOpen ? (
               <div
                 role="menu"
-                className="absolute right-0 top-full mt-3 w-48 border border-[rgba(255,255,255,0.3)] bg-[#141416] py-1.5"
+                className="absolute right-0 top-full mt-4 w-52 overflow-hidden rounded-2xl border border-[#E1EFF4] bg-[rgba(255,255,255,0.96)] py-1.5 shadow-[0_12px_32px_rgba(26,37,48,0.10)] backdrop-blur-[12px]"
               >
                 {MORE_NAV.map((item) => {
                   const active = currentRoute === item.id;
@@ -163,8 +160,8 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                       onClick={(e) => handleLinkClick(item.id, e)}
                       className={`block whitespace-nowrap px-4 py-2.5 text-sm transition-colors ${
                         active
-                          ? 'bg-[#222226] text-[#B7838B]'
-                          : 'text-[#FFFFFF] hover:bg-[#222226] hover:text-[#B7838B]'
+                          ? 'bg-[#E8F4F8] font-semibold text-[#358399]'
+                          : 'text-[#1A2530] hover:bg-[#F0F7FA] hover:text-[#489FB5]'
                       }`}
                     >
                       {item.label}
@@ -176,11 +173,11 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
           </div>
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex shrink-0 items-center gap-2.5">
           <a
             href="#appointment"
             onClick={(e) => handleLinkClick('appointment', e)}
-            className="hidden whitespace-nowrap shrink-0 border border-[#B7838B] bg-[#B7838B] px-4 py-2 text-sm font-semibold text-[#141416] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C998A0] lg:inline-flex"
+            className="hidden shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#489FB5] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] shadow-[0_4px_14px_rgba(72,159,181,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#358399] lg:inline-flex"
           >
             Book Appointment
           </a>
@@ -190,7 +187,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center border border-[rgba(255,255,255,0.3)] text-[#FFFFFF] transition-colors hover:border-[#B7838B] hover:text-[#B7838B] lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E1EFF4] bg-[#FFFFFF] text-[#1A2530] transition-colors hover:border-[#489FB5] hover:text-[#489FB5] lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -200,7 +197,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
       {mobileOpen ? (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-[rgba(255,255,255,0.3)] bg-[#141416] px-5 py-4 lg:hidden"
+          className="mx-auto mt-2.5 max-w-7xl rounded-2xl border border-[#E1EFF4] bg-[rgba(255,255,255,0.96)] px-5 py-4 shadow-[0_12px_32px_rgba(26,37,48,0.10)] backdrop-blur-[12px] lg:hidden"
         >
           <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
             {ROUTES.map((route) => {
@@ -210,18 +207,27 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                   key={route.id}
                   href={`#${route.id}`}
                   onClick={(e) => handleLinkClick(route.id, e)}
-                  className={`flex min-h-[44px] items-center justify-between border-b border-[rgba(255,255,255,0.18)] px-2 py-2.5 text-sm font-medium transition-colors ${
-                    active ? 'text-[#B7838B]' : 'text-[#FFFFFF] hover:text-[#B7838B]'
+                  className={`flex min-h-[44px] items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
+                    active
+                      ? 'bg-[#E8F4F8] font-semibold text-[#358399]'
+                      : 'text-[#1A2530] hover:bg-[#F0F7FA] hover:text-[#489FB5]'
                   }`}
                 >
                   <span>{route.label}</span>
                   {active ? (
-                    <span className="h-px w-4 bg-[#B7838B]" aria-hidden="true" />
+                    <span className="h-2 w-2 rounded-full bg-[#489FB5]" aria-hidden="true" />
                   ) : null}
                 </a>
               );
             })}
           </div>
+          <a
+            href="#appointment"
+            onClick={(e) => handleLinkClick('appointment', e)}
+            className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#489FB5] px-5 py-2.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#358399]"
+          >
+            Book Appointment
+          </a>
         </nav>
       ) : null}
     </header>

@@ -95,12 +95,12 @@ export function CustomCursor() {
         ring.style.opacity = '1';
         ring.style.borderColor =
           hoverState === 'action'
-            ? 'rgba(183, 131, 139, 0.92)'
+            ? 'rgba(72, 159, 181, 0.92)'
             : hoverState === 'card'
-              ? 'rgba(183, 131, 139, 0.85)'
-              : 'rgba(255, 255, 255, 0.45)';
+              ? 'rgba(130, 192, 204, 0.85)'
+              : 'rgba(72, 159, 181, 0.4)';
         ring.style.backgroundColor =
-          hoverState === 'action' ? 'rgba(183, 131, 139, 0.12)' : 'transparent';
+          hoverState === 'action' ? 'rgba(196, 228, 236, 0.28)' : 'transparent';
       }
       rafId = requestAnimationFrame(loop);
     };
@@ -128,12 +128,12 @@ export function CustomCursor() {
       <div
         ref={ringRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[90] hidden h-9 w-9 rounded-full border border-[rgba(255,255,255,0.45)] opacity-0 transition-[border-color,background-color,opacity] duration-200 md:block"
+        className="pointer-events-none fixed left-0 top-0 z-[90] hidden h-9 w-9 rounded-full border border-[rgba(72,159,181,0.4)] opacity-0 transition-[border-color,background-color,opacity] duration-200 md:block"
       />
       <div
         ref={dotRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[91] hidden h-1.5 w-1.5 rounded-full bg-[#B7838B] opacity-0 transition-opacity duration-200 md:block"
+        className="pointer-events-none fixed left-0 top-0 z-[91] hidden h-1.5 w-1.5 rounded-full bg-[#489FB5] opacity-0 transition-opacity duration-200 md:block"
       />
     </>
   );

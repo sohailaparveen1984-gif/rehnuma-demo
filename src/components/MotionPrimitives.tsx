@@ -137,7 +137,7 @@ export function TiltCard({
     card.style.transform = `perspective(950px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
     if (sheenRef.current) {
       sheenRef.current.style.opacity = '1';
-      sheenRef.current.style.background = `radial-gradient(360px circle at ${(x * 100).toFixed(1)}% ${(y * 100).toFixed(1)}%, rgba(183, 131, 139, 0.16), rgba(183, 131, 139, 0.07) 45%, transparent 72%)`;
+      sheenRef.current.style.background = `radial-gradient(360px circle at ${(x * 100).toFixed(1)}% ${(y * 100).toFixed(1)}%, rgba(196, 228, 236, 0.35), rgba(72, 159, 181, 0.06) 45%, transparent 72%)`;
     }
   };
 
@@ -280,10 +280,10 @@ export function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#1b1b1e] via-[#222226] to-[#141416] text-[#B0B2B4] ${className}`}
+        className={`flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#E8F4F8] via-[#F0F7FA] to-[#C4E4EC] text-[#5A6B7C] ${className}`}
       >
-        <Building2 className="h-8 w-8 text-[#B7838B]/80" strokeWidth={1.4} />
-        <span className="text-xs tracking-wide">{label}</span>
+        <Building2 className="h-8 w-8 text-[#489FB5]" strokeWidth={1.5} />
+        <span className="text-xs font-medium tracking-wide">{label}</span>
       </div>
     );
   }

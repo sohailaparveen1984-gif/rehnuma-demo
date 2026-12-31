@@ -985,8 +985,8 @@ export function AdminPage({
     return (
       <div className="mx-auto max-w-7xl px-5 pb-28 pt-12 sm:px-8 sm:pb-32 sm:pt-16">
         <ScrollReveal direction="up">
-          <div className="mx-auto max-w-lg border border-[rgba(255,255,255,0.3)] bg-[#1b1b1e] p-8 sm:p-10">
-            <div className="flex items-center gap-3 text-[#B7838B]">
+          <div className="mx-auto max-w-lg rounded-2xl border border-[#E1EFF4] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(26,37,48,0.06)] p-8 sm:p-10">
+            <div className="flex items-center gap-3 text-[#489FB5]">
               <UserCheck className="h-5 w-5" />
               <span className="text-sm font-medium">
                 {passwordLockEnabled
@@ -995,13 +995,13 @@ export function AdminPage({
               </span>
             </div>
 
-            <h1 className="mt-4 font-display text-3xl font-medium text-[#FFFFFF]">
+            <h1 className="mt-4 font-display text-3xl font-medium text-[#1A2530]">
               <LiquidText
                 text={passwordLockEnabled ? 'Admin Desk Sign In' : 'Claim Admin Desk Access'}
-                color="#FFFFFF"
-                highlight="#F5E6E8"
-                accentColor="#B7838B"
-                lastWordTint="#B7838B"
+                color="#1A2530"
+                highlight="#C4E4EC"
+                accentColor="#489FB5"
+                lastWordTint="#358399"
                 viscosity={0.5}
                 priority
                 compact
@@ -1010,15 +1010,15 @@ export function AdminPage({
             </h1>
 
             {checkingSession ? (
-              <p className="mt-4 text-sm text-[#B0B2B4]">Connecting to hospital desk...</p>
+              <p className="mt-4 text-sm text-[#5A6B7C]">Connecting to hospital desk...</p>
             ) : !apiAvailable ? (
-              <p className="mt-4 text-sm leading-relaxed text-[#B0B2B4]">
+              <p className="mt-4 text-sm leading-relaxed text-[#5A6B7C]">
                 The hospital server API is offline on this static preview. Run the full-stack server or connect your Supabase environment variables to enable live Admin Desk enrollment and WhatsApp sync.
               </p>
             ) : passwordLockEnabled ? (
               <form onSubmit={handlePasswordLogin} noValidate className="mt-7 space-y-5">
                 <div>
-                  <label htmlFor="admin-login-email" className="block text-sm font-medium text-[#FFFFFF]">
+                  <label htmlFor="admin-login-email" className="block text-sm font-medium text-[#1A2530]">
                     Admin email
                   </label>
                   <input
@@ -1028,11 +1028,11 @@ export function AdminPage({
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
                     placeholder="admin@yourdomain.com"
-                    className="mt-2 h-11 w-full border border-[rgba(255,255,255,0.3)] bg-[#141416] px-3.5 text-sm text-[#FFFFFF] placeholder:text-[#B0B2B4]/55 focus:border-[#B7838B] focus:outline-none"
+                    className="mt-2 h-11 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3.5 text-sm text-[#1A2530] placeholder:text-[#5A6B7C]/65 focus:border-[#489FB5] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label htmlFor="admin-login-pass" className="block text-sm font-medium text-[#FFFFFF]">
+                  <label htmlFor="admin-login-pass" className="block text-sm font-medium text-[#1A2530]">
                     Password
                   </label>
                   <input
@@ -1041,31 +1041,31 @@ export function AdminPage({
                     autoComplete="current-password"
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
-                    className="mt-2 h-11 w-full border border-[rgba(255,255,255,0.3)] bg-[#141416] px-3.5 text-sm text-[#FFFFFF] focus:border-[#B7838B] focus:outline-none"
+                    className="mt-2 h-11 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3.5 text-sm text-[#1A2530] focus:border-[#489FB5] focus:outline-none"
                   />
                 </div>
                 {authError ? (
-                  <p role="alert" className="text-xs text-[#D9A7AF]">
+                  <p role="alert" className="text-xs text-[#DC2626]">
                     {authError}
                   </p>
                 ) : null}
                 <button
                   type="submit"
                   disabled={submittingAuth}
-                  className="inline-flex min-h-[44px] w-full items-center justify-center border border-[#B7838B] bg-[#B7838B] px-6 py-2.5 text-sm font-semibold text-[#141416] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#C998A0] disabled:opacity-60"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-[#489FB5] bg-[#489FB5] px-6 py-2.5 text-sm font-bold text-[#FFFFFF] shadow-[0_4px_14px_rgba(72,159,181,0.25)] transition-colors hover:border-[#358399] hover:bg-[#358399] disabled:opacity-60"
                 >
                   {submittingAuth ? 'Signing in...' : 'Sign In'}
                 </button>
               </form>
             ) : (
               <>
-                <p className="mt-3 text-sm leading-relaxed text-[#B0B2B4]">
+                <p className="mt-3 text-sm leading-relaxed text-[#5A6B7C]">
                   Password protection is temporarily turned off as requested. Enter your desk details below to enroll and claim Admin Desk access right away. Every action is logged and can be revoked anytime from the Team tab.
                 </p>
 
                 <form onSubmit={handleEnroll} noValidate className="mt-7 space-y-5">
                   <div>
-                    <label htmlFor="enroll-name" className="block text-sm font-medium text-[#FFFFFF]">
+                    <label htmlFor="enroll-name" className="block text-sm font-medium text-[#1A2530]">
                       Full name
                     </label>
                     <input
@@ -1074,23 +1074,23 @@ export function AdminPage({
                       value={enrollName}
                       onChange={(e) => setEnrollName(e.target.value)}
                       placeholder="e.g. Dr. Zubair Khan or Reception Staff"
-                      className="mt-2 h-11 w-full border border-[rgba(255,255,255,0.3)] bg-[#141416] px-3.5 text-sm text-[#FFFFFF] placeholder:text-[#B0B2B4]/55 focus:border-[#B7838B] focus:outline-none"
+                      className="mt-2 h-11 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3.5 text-sm text-[#1A2530] placeholder:text-[#5A6B7C]/65 focus:border-[#489FB5] focus:outline-none"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="enroll-role" className="block text-sm font-medium text-[#FFFFFF]">
+                      <label htmlFor="enroll-role" className="block text-sm font-medium text-[#1A2530]">
                         Desk role
                       </label>
                       <select
                         id="enroll-role"
                         value={enrollRole}
                         onChange={(e) => setEnrollRole(e.target.value)}
-                        className="mt-2 h-11 w-full border border-[rgba(255,255,255,0.3)] bg-[#141416] px-3.5 text-sm text-[#FFFFFF] focus:border-[#B7838B] focus:outline-none"
+                        className="mt-2 h-11 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3.5 text-sm text-[#1A2530] focus:border-[#489FB5] focus:outline-none"
                       >
                         {ROLE_OPTIONS.map((role) => (
-                          <option key={role} value={role}>
+                          <option key={role} value={role} className="bg-[#FFFFFF] text-[#1A2530]">
                             {role}
                           </option>
                         ))}
@@ -1098,7 +1098,7 @@ export function AdminPage({
                     </div>
 
                     <div>
-                      <label htmlFor="enroll-phone" className="block text-sm font-medium text-[#FFFFFF]">
+                      <label htmlFor="enroll-phone" className="block text-sm font-medium text-[#1A2530]">
                         Mobile / WhatsApp
                       </label>
                       <input
@@ -1107,13 +1107,13 @@ export function AdminPage({
                         value={enrollPhone}
                         onChange={(e) => setEnrollPhone(e.target.value)}
                         placeholder="+91 98XXX XXXXX"
-                        className="mt-2 h-11 w-full border border-[rgba(255,255,255,0.3)] bg-[#141416] px-3.5 text-sm tabular-nums text-[#FFFFFF] placeholder:text-[#B0B2B4]/55 focus:border-[#B7838B] focus:outline-none"
+                        className="mt-2 h-11 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3.5 text-sm tabular-nums text-[#1A2530] placeholder:text-[#5A6B7C]/65 focus:border-[#489FB5] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="enroll-email" className="block text-sm font-medium text-[#FFFFFF]">
+                    <label htmlFor="enroll-email" className="block text-sm font-medium text-[#1A2530]">
                       Email (optional)
                     </label>
                     <input
@@ -1122,12 +1122,12 @@ export function AdminPage({
                       value={enrollEmail}
                       onChange={(e) => setEnrollEmail(e.target.value)}
                       placeholder="name@hospital.com"
-                      className="mt-2 h-11 w-full border border-[rgba(255,255,255,0.3)] bg-[#141416] px-3.5 text-sm text-[#FFFFFF] placeholder:text-[#B0B2B4]/55 focus:border-[#B7838B] focus:outline-none"
+                      className="mt-2 h-11 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3.5 text-sm text-[#1A2530] placeholder:text-[#5A6B7C]/65 focus:border-[#489FB5] focus:outline-none"
                     />
                   </div>
 
                   {authError ? (
-                    <p role="alert" className="text-xs text-[#D9A7AF]">
+                    <p role="alert" className="text-xs text-[#DC2626]">
                       {authError}
                     </p>
                   ) : null}
@@ -1135,16 +1135,16 @@ export function AdminPage({
                   <button
                     type="submit"
                     disabled={submittingAuth}
-                    className="inline-flex min-h-[46px] w-full items-center justify-center border border-[#B7838B] bg-[#B7838B] px-6 py-2.5 text-sm font-semibold text-[#141416] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#C998A0] disabled:opacity-60"
+                    className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full border border-[#489FB5] bg-[#489FB5] px-6 py-2.5 text-sm font-bold text-[#FFFFFF] shadow-[0_4px_14px_rgba(72,159,181,0.25)] transition-colors hover:border-[#358399] hover:bg-[#358399] disabled:opacity-60"
                   >
                     {submittingAuth ? 'Enrolling...' : 'Claim Admin Desk Access'}
                   </button>
                 </form>
 
-                <div className="mt-6 flex items-start gap-2.5 border-t border-[rgba(255,255,255,0.2)] pt-4 text-xs leading-relaxed text-[#B0B2B4]">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#B7838B]" />
+                <div className="mt-6 flex items-start gap-2.5 border-t border-[#E1EFF4] pt-4 text-xs leading-relaxed text-[#5A6B7C]">
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#489FB5]" />
                   <p>
-                    Protected with input sanitization, rate limiting, HttpOnly signed sessions, audit logging, and Supabase Row-Level Security. Turn on password lock anytime by setting <span className="text-[#FFFFFF]">ADMIN_PASSWORD</span> when ready.
+                    Protected with input sanitization, rate limiting, HttpOnly signed sessions, audit logging, and Supabase Row-Level Security. Turn on password lock anytime by setting <span className="text-[#1A2530]">ADMIN_PASSWORD</span> when ready.
                   </p>
                 </div>
               </>
@@ -1158,26 +1158,26 @@ export function AdminPage({
   // Authenticated Full Hospital Admin Desk
   return (
     <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-18">
-      <div className="flex flex-col justify-between gap-6 border-b border-[rgba(255,255,255,0.3)] pb-8 md:flex-row md:items-end">
+      <div className="flex flex-col justify-between gap-6 border-b border-[#E1EFF4] pb-8 md:flex-row md:items-end">
         <div>
-          <p className="text-sm font-medium text-[#B7838B]">
+          <p className="text-sm font-medium text-[#489FB5]">
             {sanitizePlainText(adminUser.name, 100)} ·{' '}
             {adminUser.accessLevel === 'owner' ? 'Owner Admin' : 'Enrolled Staff'}
             {adminUser.roleLabel ? ` · ${sanitizePlainText(adminUser.roleLabel, 80)}` : ''}
           </p>
-          <h1 className="mt-2 font-display text-4xl font-medium tracking-tight text-[#FFFFFF]">
+          <h1 className="mt-2 font-display text-4xl font-medium tracking-tight text-[#1A2530]">
             <LiquidText
               text="Hospital Admin Desk"
-              color="#FFFFFF"
-              highlight="#F5E6E8"
-              accentColor="#B7838B"
-              lastWordTint="#B7838B"
+              color="#1A2530"
+              highlight="#C4E4EC"
+              accentColor="#489FB5"
+              lastWordTint="#358399"
               viscosity={0.5}
               priority
               textClassName="font-display font-medium tracking-tight"
             />
           </h1>
-          <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#B0B2B4]">
+          <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#5A6B7C]">
             <span>
               {streamConnected ? 'Real-time sync active' : 'Reconnecting live stream...'}
             </span>
@@ -1199,7 +1199,7 @@ export function AdminPage({
           <button
             type="button"
             onClick={() => void loadAllRecords()}
-            className="inline-flex min-h-[42px] items-center gap-2 border border-[rgba(255,255,255,0.3)] bg-[#1b1b1e] px-4 py-2 text-xs font-medium text-[#FFFFFF] transition-colors hover:border-[#B7838B] hover:text-[#B7838B]"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#E1EFF4] bg-[#FFFFFF] px-4 py-2 text-xs font-medium text-[#1A2530] shadow-[0_2px_8px_rgba(26,37,48,0.04)] transition-colors hover:border-[#82C0CC] hover:bg-[#E8F4F8] hover:text-[#358399]"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Refresh
@@ -1207,7 +1207,7 @@ export function AdminPage({
           <button
             type="button"
             onClick={() => void handleLogout()}
-            className="inline-flex min-h-[42px] items-center gap-2 border border-[rgba(255,255,255,0.3)] bg-[#1b1b1e] px-4 py-2 text-xs font-medium text-[#FFFFFF] transition-colors hover:border-[#B7838B] hover:text-[#B7838B]"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#E1EFF4] bg-[#FFFFFF] px-4 py-2 text-xs font-medium text-[#1A2530] shadow-[0_2px_8px_rgba(26,37,48,0.04)] transition-colors hover:border-[#82C0CC] hover:bg-[#E8F4F8] hover:text-[#358399]"
           >
             <LogOut className="h-3.5 w-3.5" />
             Sign out
@@ -1218,9 +1218,9 @@ export function AdminPage({
       {deskNotice ? (
         <div
           role="status"
-          className="mt-5 flex items-center gap-2 border border-[#B7838B]/50 bg-[#1b1b1e] px-4 py-3 text-xs text-[#F5E6E8]"
+          className="mt-5 flex items-center gap-2 rounded-2xl border border-[#C4E4EC] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(26,37,48,0.06)] px-4 py-3 text-xs text-[#1A2530]"
         >
-          <Check className="h-4 w-4 shrink-0 text-[#B7838B]" />
+          <Check className="h-4 w-4 shrink-0 text-[#489FB5]" />
           <span>{deskNotice}</span>
         </div>
       ) : null}
@@ -1228,7 +1228,7 @@ export function AdminPage({
       {deskError ? (
         <div
           role="alert"
-          className="mt-5 flex items-center justify-between gap-2 border border-[#D9A7AF]/60 bg-[#1b1b1e] px-4 py-3 text-xs text-[#F5E6E8]"
+          className="mt-5 flex items-center justify-between gap-2 border rounded-2xl border-[#FECACA] bg-[#FFFFFF] px-4 py-3 text-xs text-[#1A2530]"
         >
           <span>{deskError}</span>
           <button type="button" onClick={() => setDeskError('')} aria-label="Dismiss error">
@@ -1240,10 +1240,10 @@ export function AdminPage({
       {recentDecision ? (
         <div
           role="status"
-          className="mt-5 flex flex-col justify-between gap-3 border border-[#B7838B] bg-[#221d1f] px-4 py-3.5 sm:flex-row sm:items-center"
+          className="mt-5 flex flex-col justify-between gap-3 rounded-2xl border border-[#82C0CC] bg-[#E8F4F8] px-4 py-3.5 sm:flex-row sm:items-center"
         >
-          <div className="flex items-start gap-2.5 text-xs text-[#F5E6E8]">
-            <Bell className="mt-0.5 h-4 w-4 shrink-0 text-[#B7838B]" />
+          <div className="flex items-start gap-2.5 text-xs text-[#1A2530]">
+            <Bell className="mt-0.5 h-4 w-4 shrink-0 text-[#489FB5]" />
             <p>
               <span className="font-semibold">
                 {recentDecision.status === 'Confirmed' ? 'Accepted' : 'Rejected'} {recentDecision.id}
@@ -1257,7 +1257,7 @@ export function AdminPage({
                 href={recentDecision.waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-8 items-center gap-1.5 border border-[#B7838B] bg-[#B7838B] px-3 text-xs font-semibold text-[#141416] hover:bg-[#C998A0]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#489FB5] bg-[#489FB5] px-3 text-xs font-bold text-[#FFFFFF] shadow-[0_4px_14px_rgba(72,159,181,0.25)] transition-colors hover:border-[#358399] hover:bg-[#358399]"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
                 Notify Patient on WhatsApp
@@ -1267,7 +1267,7 @@ export function AdminPage({
               type="button"
               onClick={() => setRecentDecision(null)}
               aria-label="Dismiss decision banner"
-              className="inline-flex h-8 w-8 items-center justify-center border border-[rgba(255,255,255,0.22)] text-[#B0B2B4] hover:text-[#FFFFFF]"
+              className="inline-flex h-8 w-8 items-center justify-center border border-[#E1EFF4] text-[#5A6B7C] hover:text-[#1A2530]"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -1276,34 +1276,34 @@ export function AdminPage({
       ) : null}
 
       {/* KPI Strip */}
-      <div className="mt-8 grid grid-cols-2 gap-x-8 gap-y-6 border-b border-[rgba(255,255,255,0.3)] pb-8 lg:grid-cols-5">
+      <div className="mt-8 grid grid-cols-2 gap-x-8 gap-y-6 border-b border-[#E1EFF4] pb-8 lg:grid-cols-5">
         <div>
-          <p className="text-xs text-[#B0B2B4]">Today’s appointments</p>
-          <p className="mt-2 font-display text-4xl font-medium tabular-nums text-[#B7838B]">
+          <p className="text-xs text-[#5A6B7C]">Today’s appointments</p>
+          <p className="mt-2 font-display text-4xl font-semibold tabular-nums text-[#489FB5]">
             {metrics.todayAppointments}
           </p>
         </div>
-        <div className="lg:border-l lg:border-[rgba(255,255,255,0.2)] lg:pl-7">
-          <p className="text-xs text-[#B0B2B4]">Total appointments</p>
-          <p className="mt-2 font-display text-4xl font-medium tabular-nums text-[#FFFFFF]">
+        <div className="lg:border-l lg:border-[#E1EFF4] lg:pl-7">
+          <p className="text-xs text-[#5A6B7C]">Total appointments</p>
+          <p className="mt-2 font-display text-4xl font-medium tabular-nums text-[#1A2530]">
             {metrics.totalAppointments}
           </p>
         </div>
-        <div className="lg:border-l lg:border-[rgba(255,255,255,0.2)] lg:pl-7">
-          <p className="text-xs text-[#B0B2B4]">Open messages</p>
-          <p className="mt-2 font-display text-4xl font-medium tabular-nums text-[#B7838B]">
+        <div className="lg:border-l lg:border-[#E1EFF4] lg:pl-7">
+          <p className="text-xs text-[#5A6B7C]">Open messages</p>
+          <p className="mt-2 font-display text-4xl font-semibold tabular-nums text-[#489FB5]">
             {metrics.pendingMessages}
           </p>
         </div>
-        <div className="lg:border-l lg:border-[rgba(255,255,255,0.2)] lg:pl-7">
-          <p className="text-xs text-[#B0B2B4]">Enrolled staff</p>
-          <p className="mt-2 font-display text-4xl font-medium tabular-nums text-[#FFFFFF]">
+        <div className="lg:border-l lg:border-[#E1EFF4] lg:pl-7">
+          <p className="text-xs text-[#5A6B7C]">Enrolled staff</p>
+          <p className="mt-2 font-display text-4xl font-medium tabular-nums text-[#1A2530]">
             {activeTeamCount}
           </p>
         </div>
-        <div className="lg:border-l lg:border-[rgba(255,255,255,0.2)] lg:pl-7">
-          <p className="text-xs text-[#B0B2B4]">Doctors listed</p>
-          <p className="mt-2 font-display text-4xl font-medium tabular-nums text-[#FFFFFF]">
+        <div className="lg:border-l lg:border-[#E1EFF4] lg:pl-7">
+          <p className="text-xs text-[#5A6B7C]">Doctors listed</p>
+          <p className="mt-2 font-display text-4xl font-medium tabular-nums text-[#1A2530]">
             {metrics.activeDoctors}
           </p>
         </div>
@@ -1334,8 +1334,8 @@ export function AdminPage({
             onClick={() => setActiveTab(tabId)}
             className={`whitespace-nowrap border px-4 py-2 text-xs font-medium transition-colors ${
               activeTab === tabId
-                ? 'border-[#B7838B] bg-[#B7838B] text-[#141416]'
-                : 'border-[rgba(255,255,255,0.28)] bg-[#1b1b1e] text-[#B0B2B4] hover:border-[#B7838B]/60 hover:text-[#FFFFFF]'
+                ? 'rounded-full border-[#489FB5] bg-[#489FB5] font-semibold text-[#FFFFFF]'
+                : 'rounded-full border-[#E1EFF4] bg-[#FFFFFF] text-[#5A6B7C] hover:border-[#82C0CC] hover:bg-[#E8F4F8] hover:text-[#358399]'
             }`}
           >
             {label}
@@ -1344,20 +1344,20 @@ export function AdminPage({
       </div>
 
       {loadingRecords ? (
-        <p className="mt-8 text-sm text-[#B0B2B4]">Loading latest hospital desk records...</p>
+        <p className="mt-8 text-sm text-[#5A6B7C]">Loading latest hospital desk records...</p>
       ) : activeTab === 'database' ? (
         <div className="mt-6 space-y-5">
-          <div className="border border-[rgba(255,255,255,0.28)] bg-[#1b1b1e] p-5">
+          <div className="rounded-2xl border border-[#E1EFF4] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(26,37,48,0.06)] p-5">
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
               <div>
-                <div className="flex items-center gap-2 text-[#B7838B]">
+                <div className="flex items-center gap-2 text-[#489FB5]">
                   <Database className="h-4 w-4" />
-                  <h2 className="text-sm font-semibold text-[#FFFFFF]">
+                  <h2 className="text-sm font-semibold text-[#1A2530]">
                     Unified Real-Time Hospital Database
                   </h2>
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-[#B0B2B4]">
-                  Every filled patient registration field, note/symptom, enquiry, decision, team enrollment, and activity streams live here and persists across restarts. Click <span className="text-[#FFFFFF]">Details</span> on any patient or enquiry row to view every field and timeline.
+                <p className="mt-1 text-xs leading-relaxed text-[#5A6B7C]">
+                  Every filled patient registration field, note/symptom, enquiry, decision, team enrollment, and activity streams live here and persists across restarts. Click <span className="text-[#1A2530]">Details</span> on any patient or enquiry row to view every field and timeline.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 shrink-0">
@@ -1394,7 +1394,7 @@ export function AdminPage({
                       ])
                     )
                   }
-                  className="inline-flex h-9 items-center gap-1.5 border border-[rgba(255,255,255,0.28)] bg-[#141416] px-3.5 text-xs font-medium text-[#FFFFFF] hover:border-[#B7838B] hover:text-[#B7838B]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E1EFF4] bg-[#FFFFFF] px-3.5 text-xs font-medium text-[#1A2530] hover:border-[#82C0CC] hover:bg-[#E8F4F8] hover:text-[#358399]"
                 >
                   <Download className="h-3.5 w-3.5" />
                   Export Patient CSV
@@ -1403,7 +1403,7 @@ export function AdminPage({
                   type="button"
                   disabled={exportingDb}
                   onClick={() => void handleDownloadDbBackup()}
-                  className="inline-flex h-9 items-center gap-1.5 border border-[#B7838B] bg-[#B7838B] px-3.5 text-xs font-semibold text-[#141416] hover:bg-[#C998A0] disabled:opacity-60"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#489FB5] bg-[#489FB5] px-3.5 text-xs font-bold text-[#FFFFFF] shadow-[0_4px_14px_rgba(72,159,181,0.25)] transition-colors hover:border-[#358399] hover:bg-[#358399] disabled:opacity-60"
                 >
                   <Database className="h-3.5 w-3.5" />
                   {exportingDb ? 'Exporting...' : 'JSON Backup'}
@@ -1428,8 +1428,8 @@ export function AdminPage({
                     onClick={() => setDbFilter(fId)}
                     className={`border px-3 py-1.5 text-xs font-medium transition-colors ${
                       dbFilter === fId
-                        ? 'border-[#B7838B] bg-[#B7838B] text-[#141416]'
-                        : 'border-[rgba(255,255,255,0.22)] bg-[#141416] text-[#B0B2B4] hover:border-[#B7838B]/60 hover:text-[#FFFFFF]'
+                        ? 'rounded-full border-[#489FB5] bg-[#489FB5] font-semibold text-[#FFFFFF]'
+                        : 'rounded-full border-[#E1EFF4] bg-[#FFFFFF] text-[#5A6B7C] hover:border-[#82C0CC] hover:bg-[#E8F4F8] hover:text-[#358399]'
                     }`}
                   >
                     {fLabel}
@@ -1437,22 +1437,22 @@ export function AdminPage({
                 ))}
               </div>
               <div className="relative w-full lg:w-80">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#B0B2B4]" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5A6B7C]" />
                 <input
                   type="text"
                   value={dbQuery}
                   onChange={(e) => setDbQuery(e.target.value)}
                   placeholder="Search name, phone, ref, or notes"
-                  className="h-9 w-full border border-[rgba(255,255,255,0.28)] bg-[#141416] pl-9 pr-3 text-xs text-[#FFFFFF] placeholder:text-[#B0B2B4]/60 focus:border-[#B7838B] focus:outline-none"
+                  className="h-9 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] pl-9 pr-3 text-xs text-[#1A2530] placeholder:text-[#5A6B7C]/65 focus:border-[#489FB5] focus:outline-none"
                 />
               </div>
             </div>
           </div>
 
-          <div className="overflow-x-auto border border-[rgba(255,255,255,0.3)] bg-[#1b1b1e]">
+          <div className="overflow-x-auto rounded-2xl border border-[#E1EFF4] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(26,37,48,0.06)] ">
             <table className="w-full min-w-[960px] text-left text-sm">
               <thead>
-                <tr className="border-b border-[rgba(255,255,255,0.2)] text-xs text-[#B0B2B4]">
+                <tr className="border-b border-[#E1EFF4] text-xs text-[#5A6B7C]">
                   <th className="px-4 py-3.5 font-medium">Type &amp; Ref</th>
                   <th className="px-4 py-3.5 font-medium">Patient / Actor</th>
                   <th className="px-4 py-3.5 font-medium">Department / Action</th>
@@ -1462,32 +1462,32 @@ export function AdminPage({
                   <th className="px-4 py-3.5 font-medium text-right">Inspect</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[rgba(255,255,255,0.14)]">
+              <tbody className="divide-y divide-[#E1EFF4]">
                 {unifiedDbRows.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-5 py-8 text-center text-xs text-[#B0B2B4]">
+                    <td colSpan={7} className="px-5 py-8 text-center text-xs text-[#5A6B7C]">
                       No matching database records found.
                     </td>
                   </tr>
                 ) : (
                   unifiedDbRows.map((row) => (
-                    <tr key={row.key} className="hover:bg-[#222226]">
+                    <tr key={row.key} className="hover:bg-[#F0F7FA]">
                       <td className="whitespace-nowrap px-4 py-3.5 text-xs">
-                        <p className="capitalize font-semibold text-[#FFFFFF]">{row.kind}</p>
-                        <p className="tabular-nums text-[#B7838B]">{sanitizePlainText(row.ref, 40)}</p>
+                        <p className="capitalize font-semibold text-[#1A2530]">{row.kind}</p>
+                        <p className="tabular-nums text-[#489FB5]">{sanitizePlainText(row.ref, 40)}</p>
                       </td>
                       <td className="px-4 py-3.5 text-xs">
-                        <p className="font-medium text-[#FFFFFF]">{sanitizePlainText(row.primary, 120)}</p>
-                        <p className="whitespace-nowrap tabular-nums text-[#B0B2B4]">{sanitizePlainText(row.contact, 120)}</p>
+                        <p className="font-medium text-[#1A2530]">{sanitizePlainText(row.primary, 120)}</p>
+                        <p className="whitespace-nowrap tabular-nums text-[#5A6B7C]">{sanitizePlainText(row.contact, 120)}</p>
                       </td>
-                      <td className="px-4 py-3.5 text-xs text-[#D0D2D5]">
+                      <td className="px-4 py-3.5 text-xs text-[#5A6B7C]">
                         {sanitizePlainText(row.category, 140)}
                       </td>
-                      <td className="max-w-sm px-4 py-3.5 text-xs leading-relaxed text-[#B0B2B4]">
+                      <td className="max-w-sm px-4 py-3.5 text-xs leading-relaxed text-[#5A6B7C]">
                         {sanitizePlainText(row.details, 500)}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3.5 text-xs font-medium text-[#FFFFFF]">{row.status}</td>
-                      <td className="whitespace-nowrap px-4 py-3.5 text-xs tabular-nums text-[#B0B2B4]">
+                      <td className="whitespace-nowrap px-4 py-3.5 text-xs font-medium text-[#1A2530]">{row.status}</td>
+                      <td className="whitespace-nowrap px-4 py-3.5 text-xs tabular-nums text-[#5A6B7C]">
                         {sanitizePlainText(row.time, 40)}
                       </td>
                       <td className="px-4 py-3.5 text-right">
@@ -1495,13 +1495,13 @@ export function AdminPage({
                           <button
                             type="button"
                             onClick={row.onInspect}
-                            className="inline-flex h-8 items-center gap-1 border border-[rgba(255,255,255,0.28)] bg-[#141416] px-2.5 text-[11px] font-medium text-[#FFFFFF] hover:border-[#B7838B] hover:text-[#B7838B]"
+                            className="inline-flex h-8 items-center gap-1 rounded-full border border-[#E1EFF4] bg-[#FFFFFF] px-3 text-[11px] font-medium text-[#1A2530] hover:border-[#82C0CC] hover:bg-[#E8F4F8] hover:text-[#358399]"
                           >
                             <Eye className="h-3 w-3" />
                             Details
                           </button>
                         ) : (
-                          <span className="text-[11px] text-[#B0B2B4]/70">—</span>
+                          <span className="text-[11px] text-[#5A6B7C]/70">—</span>
                         )}
                       </td>
                     </tr>
@@ -1514,34 +1514,34 @@ export function AdminPage({
       ) : activeTab === 'appointments' ? (
         <div className="mt-6 space-y-5">
           {pendingAppointments.length > 0 ? (
-            <div className="border border-[#B7838B]/60 bg-[#1b1b1e] p-5">
-              <div className="flex items-center gap-2 text-[#B7838B]">
+            <div className="rounded-2xl border border-[#C4E4EC] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(26,37,48,0.06)] p-5">
+              <div className="flex items-center gap-2 text-[#489FB5]">
                 <Bell className="h-4 w-4" />
-                <h2 className="text-sm font-semibold text-[#FFFFFF]">
+                <h2 className="text-sm font-semibold text-[#1A2530]">
                   Incoming registrations awaiting decision ({pendingAppointments.length})
                 </h2>
               </div>
-              <p className="mt-1 text-xs text-[#B0B2B4]">
+              <p className="mt-1 text-xs text-[#5A6B7C]">
                 Accept or reject directly below. The patient receives an instant notification on their tracking screen, and you can send the update to their WhatsApp in one tap.
               </p>
-              <ul className="mt-4 divide-y divide-[rgba(255,255,255,0.14)] border-t border-[rgba(255,255,255,0.16)]">
+              <ul className="mt-4 divide-y divide-[#E1EFF4] border-t border-[#E1EFF4]">
                 {pendingAppointments.slice(0, 5).map((pending) => (
                   <li
                     key={pending.id}
                     className="flex flex-col justify-between gap-3 py-3 sm:flex-row sm:items-center"
                   >
                     <div className="min-w-0 text-xs">
-                      <p className="font-semibold text-[#FFFFFF]">
+                      <p className="font-semibold text-[#1A2530]">
                         {sanitizePlainText(pending.name, 120)}{' '}
-                        <span className="font-normal tabular-nums text-[#B7838B]">
+                        <span className="font-normal tabular-nums text-[#489FB5]">
                           · {sanitizePlainText(pending.id, 40)}
                         </span>
                       </p>
-                      <p className="mt-0.5 text-[#B0B2B4]">
+                      <p className="mt-0.5 text-[#5A6B7C]">
                         {sanitizePlainText(pending.department, 80)} · {sanitizePlainText(pending.preferredDate, 20)} · {sanitizePlainText(pending.phone, 24)} · {sanitizePlainText(pending.createdAt, 40)}
                       </p>
                       {pending.notes ? (
-                        <p className="mt-1 text-[11px] text-[#D0D2D5]">
+                        <p className="mt-1 text-[11px] text-[#5A6B7C]">
                           Notes: {sanitizePlainText(pending.notes, 200)}
                         </p>
                       ) : null}
@@ -1550,7 +1550,7 @@ export function AdminPage({
                       <button
                         type="button"
                         onClick={() => openAppointmentInspector(pending)}
-                        className="inline-flex h-8 items-center gap-1 border border-[rgba(255,255,255,0.28)] bg-[#141416] px-2.5 text-xs font-medium text-[#FFFFFF] hover:border-[#B7838B] hover:text-[#B7838B]"
+                        className="inline-flex h-8 items-center gap-1 rounded-full border border-[#E1EFF4] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#1A2530] hover:border-[#82C0CC] hover:bg-[#E8F4F8] hover:text-[#358399]"
                       >
                         <Eye className="h-3.5 w-3.5" />
                         Details
@@ -1558,7 +1558,7 @@ export function AdminPage({
                       <button
                         type="button"
                         onClick={() => void handleSetAppointmentStatus(pending.id, 'Confirmed')}
-                        className="inline-flex h-8 items-center gap-1 border border-[#B7838B] bg-[#B7838B] px-3 text-xs font-semibold text-[#141416] hover:bg-[#C998A0]"
+                        className="inline-flex h-8 items-center gap-1 rounded-full border border-[#489FB5] bg-[#489FB5] px-3 text-xs font-bold text-[#FFFFFF] shadow-[0_4px_14px_rgba(72,159,181,0.25)] transition-colors hover:border-[#358399] hover:bg-[#358399]"
                       >
                         <Check className="h-3.5 w-3.5" />
                         Accept
@@ -1566,7 +1566,7 @@ export function AdminPage({
                       <button
                         type="button"
                         onClick={() => void handleSetAppointmentStatus(pending.id, 'Rejected')}
-                        className="inline-flex h-8 items-center gap-1 border border-[#D9A7AF]/70 bg-[#141416] px-3 text-xs font-semibold text-[#D9A7AF] hover:bg-[#D9A7AF] hover:text-[#141416]"
+                        className="inline-flex h-8 items-center gap-1 border rounded-full border-[#FECACA] bg-[#FEF2F2] px-3 text-xs font-semibold text-[#B91C1C] hover:bg-[#DC2626] hover:text-[#FFFFFF]"
                       >
                         <X className="h-3.5 w-3.5" />
                         Reject
@@ -1581,13 +1581,13 @@ export function AdminPage({
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-1 flex-wrap gap-3">
               <div className="relative min-w-[220px] flex-1">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#B0B2B4]" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5A6B7C]" />
                 <input
                   type="text"
                   value={apptQuery}
                   onChange={(e) => setApptQuery(e.target.value)}
                   placeholder="Search patient, mobile, reference, or department"
-                  className="h-10 w-full border border-[rgba(255,255,255,0.28)] bg-[#141416] pl-9 pr-3 text-xs text-[#FFFFFF] placeholder:text-[#B0B2B4]/60 focus:border-[#B7838B] focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] pl-9 pr-3 text-xs text-[#1A2530] placeholder:text-[#5A6B7C]/65 focus:border-[#489FB5] focus:outline-none"
                 />
               </div>
               <select
@@ -1596,11 +1596,11 @@ export function AdminPage({
                 onChange={(e) =>
                   setApptStatusFilter(e.target.value as 'All' | AppointmentRecord['status'])
                 }
-                className="h-10 border border-[rgba(255,255,255,0.28)] bg-[#141416] px-3 text-xs text-[#FFFFFF] focus:border-[#B7838B] focus:outline-none"
+                className="h-10 rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3 text-xs text-[#1A2530] focus:border-[#489FB5] focus:outline-none"
               >
-                <option value="All">All statuses</option>
+                <option value="All" className="bg-[#FFFFFF] text-[#1A2530]">All statuses</option>
                 {APPOINTMENT_STATUSES.map((s) => (
-                  <option key={s} value={s}>
+                  <option key={s} value={s} className="bg-[#FFFFFF] text-[#1A2530]">
                     {s}
                   </option>
                 ))}
@@ -1611,12 +1611,12 @@ export function AdminPage({
                 onChange={(e) =>
                   setApptSourceFilter(e.target.value as 'All' | RegistrationSource)
                 }
-                className="h-10 border border-[rgba(255,255,255,0.28)] bg-[#141416] px-3 text-xs text-[#FFFFFF] focus:border-[#B7838B] focus:outline-none"
+                className="h-10 rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3 text-xs text-[#1A2530] focus:border-[#489FB5] focus:outline-none"
               >
-                <option value="All">All channels</option>
-                <option value="website">Website DB</option>
-                <option value="whatsapp">WhatsApp</option>
-                <option value="walk_in">Walk-in</option>
+                <option value="All" className="bg-[#FFFFFF] text-[#1A2530]">All channels</option>
+                <option value="website" className="bg-[#FFFFFF] text-[#1A2530]">Website DB</option>
+                <option value="whatsapp" className="bg-[#FFFFFF] text-[#1A2530]">WhatsApp</option>
+                <option value="walk_in" className="bg-[#FFFFFF] text-[#1A2530]">Walk-in</option>
               </select>
             </div>
 
@@ -1624,7 +1624,7 @@ export function AdminPage({
               <button
                 type="button"
                 onClick={() => setShowWalkIn((v) => !v)}
-                className="inline-flex h-10 items-center gap-1.5 border border-[#B7838B] bg-[#B7838B] px-4 text-xs font-semibold text-[#141416] hover:bg-[#C998A0]"
+                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#489FB5] bg-[#489FB5] px-4 text-xs font-semibold text-[#FFFFFF] shadow-[0_4px_14px_rgba(72,159,181,0.25)] transition-colors hover:border-[#358399] hover:bg-[#358399]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Add Walk-in / Phone
@@ -1647,7 +1647,7 @@ export function AdminPage({
                     ])
                   )
                 }
-                className="inline-flex h-10 items-center gap-1.5 border border-[rgba(255,255,255,0.28)] bg-[#1b1b1e] px-4 text-xs font-medium text-[#FFFFFF] hover:border-[#B7838B] hover:text-[#B7838B]"
+                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#E1EFF4] bg-[#FFFFFF] px-4 text-xs font-medium text-[#1A2530] hover:border-[#82C0CC] hover:bg-[#E8F4F8] hover:text-[#358399]"
               >
                 <Download className="h-3.5 w-3.5" />
                 Export CSV
@@ -1658,7 +1658,7 @@ export function AdminPage({
           {showWalkIn ? (
             <form
               onSubmit={handleCreateWalkIn}
-              className="grid grid-cols-1 gap-4 border border-[#B7838B]/50 bg-[#1b1b1e] p-5 sm:grid-cols-2 lg:grid-cols-3"
+              className="grid grid-cols-1 gap-4 rounded-2xl border border-[#C4E4EC] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(26,37,48,0.06)] p-5 sm:grid-cols-2 lg:grid-cols-3"
             >
               <input
                 type="text"
@@ -1666,7 +1666,7 @@ export function AdminPage({
                 placeholder="Patient full name"
                 value={walkInForm.name}
                 onChange={(e) => setWalkInForm({ ...walkInForm, name: e.target.value })}
-                className="h-10 border border-[rgba(255,255,255,0.28)] bg-[#141416] px-3 text-xs text-[#FFFFFF] placeholder:text-[#B0B2B4]/60 focus:border-[#B7838B] focus:outline-none"
+                className="h-10 rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3 text-xs text-[#1A2530] placeholder:text-[#5A6B7C]/65 focus:border-[#489FB5] focus:outline-none"
               />
               <input
                 type="tel"
@@ -1674,15 +1674,15 @@ export function AdminPage({
                 placeholder="+91 98XXX XXXXX"
                 value={walkInForm.phone}
                 onChange={(e) => setWalkInForm({ ...walkInForm, phone: e.target.value })}
-                className="h-10 border border-[rgba(255,255,255,0.28)] bg-[#141416] px-3 text-xs text-[#FFFFFF] placeholder:text-[#B0B2B4]/60 focus:border-[#B7838B] focus:outline-none"
+                className="h-10 rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3 text-xs text-[#1A2530] placeholder:text-[#5A6B7C]/65 focus:border-[#489FB5] focus:outline-none"
               />
               <select
                 value={walkInForm.department}
                 onChange={(e) => setWalkInForm({ ...walkInForm, department: e.target.value })}
-                className="h-10 border border-[rgba(255,255,255,0.28)] bg-[#141416] px-3 text-xs text-[#FFFFFF] focus:border-[#B7838B] focus:outline-none"
+                className="h-10 rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3 text-xs text-[#1A2530] focus:border-[#489FB5] focus:outline-none"
               >
                 {DEPARTMENTS.map((d) => (
-                  <option key={d.id} value={d.name}>
+                  <option key={d.id} value={d.name} className="bg-[#FFFFFF] text-[#1A2530]">
                     {d.name}
                   </option>
                 ))}
@@ -1691,38 +1691,38 @@ export function AdminPage({
                 type="date"
                 value={walkInForm.preferredDate}
                 onChange={(e) => setWalkInForm({ ...walkInForm, preferredDate: e.target.value })}
-                className="h-10 border border-[rgba(255,255,255,0.28)] bg-[#141416] px-3 text-xs text-[#FFFFFF] focus:border-[#B7838B] focus:outline-none"
+                className="h-10 rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3 text-xs text-[#1A2530] focus:border-[#489FB5] focus:outline-none"
               />
               <select
                 value={walkInForm.source}
                 onChange={(e) =>
                   setWalkInForm({ ...walkInForm, source: e.target.value as RegistrationSource })
                 }
-                className="h-10 border border-[rgba(255,255,255,0.28)] bg-[#141416] px-3 text-xs text-[#FFFFFF] focus:border-[#B7838B] focus:outline-none"
+                className="h-10 rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3 text-xs text-[#1A2530] focus:border-[#489FB5] focus:outline-none"
               >
-                <option value="walk_in">Walk-in</option>
-                <option value="whatsapp">WhatsApp</option>
-                <option value="website">Website</option>
+                <option value="walk_in" className="bg-[#FFFFFF] text-[#1A2530]">Walk-in</option>
+                <option value="whatsapp" className="bg-[#FFFFFF] text-[#1A2530]">WhatsApp</option>
+                <option value="website" className="bg-[#FFFFFF] text-[#1A2530]">Website</option>
               </select>
               <input
                 type="text"
                 placeholder="Notes (optional)"
                 value={walkInForm.notes}
                 onChange={(e) => setWalkInForm({ ...walkInForm, notes: e.target.value })}
-                className="h-10 border border-[rgba(255,255,255,0.28)] bg-[#141416] px-3 text-xs text-[#FFFFFF] placeholder:text-[#B0B2B4]/60 focus:border-[#B7838B] focus:outline-none"
+                className="h-10 rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3 text-xs text-[#1A2530] placeholder:text-[#5A6B7C]/65 focus:border-[#489FB5] focus:outline-none"
               />
               <div className="flex gap-2 sm:col-span-2 lg:col-span-3">
                 <button
                   type="submit"
                   disabled={savingWalkIn}
-                  className="inline-flex h-10 items-center border border-[#B7838B] bg-[#B7838B] px-5 text-xs font-semibold text-[#141416] disabled:opacity-60"
+                  className="inline-flex h-10 items-center rounded-full border border-[#489FB5] bg-[#489FB5] px-5 text-xs font-bold text-[#FFFFFF] shadow-[0_4px_14px_rgba(72,159,181,0.25)] transition-colors hover:border-[#358399] hover:bg-[#358399] disabled:opacity-60"
                 >
                   {savingWalkIn ? 'Saving...' : 'Save Appointment'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowWalkIn(false)}
-                  className="inline-flex h-10 items-center border border-[rgba(255,255,255,0.28)] px-4 text-xs text-[#B0B2B4] hover:text-[#FFFFFF]"
+                  className="inline-flex h-10 items-center border rounded-full border-[#E1EFF4] bg-[#FFFFFF] px-4 text-xs text-[#5A6B7C] hover:border-[#82C0CC] hover:bg-[#E8F4F8] hover:text-[#358399]"
                 >
                   Cancel
                 </button>
@@ -1730,10 +1730,10 @@ export function AdminPage({
             </form>
           ) : null}
 
-          <div className="overflow-x-auto border border-[rgba(255,255,255,0.3)] bg-[#1b1b1e]">
+          <div className="overflow-x-auto rounded-2xl border border-[#E1EFF4] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(26,37,48,0.06)] ">
             <table className="w-full min-w-[900px] text-left text-sm">
               <thead>
-                <tr className="border-b border-[rgba(255,255,255,0.2)] text-xs text-[#B0B2B4]">
+                <tr className="border-b border-[#E1EFF4] text-xs text-[#5A6B7C]">
                   <th className="px-4 py-3.5 font-medium">Reference</th>
                   <th className="px-4 py-3.5 font-medium">Patient</th>
                   <th className="px-4 py-3.5 font-medium">Department</th>
@@ -1743,10 +1743,10 @@ export function AdminPage({
                   <th className="px-4 py-3.5 font-medium text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[rgba(255,255,255,0.14)]">
+              <tbody className="divide-y divide-[#E1EFF4]">
                 {filteredAppointments.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-5 py-8 text-center text-xs text-[#B0B2B4]">
+                    <td colSpan={7} className="px-5 py-8 text-center text-xs text-[#5A6B7C]">
                       No matching appointments found.
                     </td>
                   </tr>
@@ -1755,35 +1755,35 @@ export function AdminPage({
                     const waUrl = buildAdminAppointmentReplyUrl(appt);
                     const telHref = `tel:${appt.phone.replace(/[^\d+]/g, '')}`;
                     return (
-                      <tr key={appt.id} className="hover:bg-[#222226]">
-                        <td className="px-4 py-4 tabular-nums text-xs text-[#B7838B]">
+                      <tr key={appt.id} className="hover:bg-[#F0F7FA]">
+                        <td className="px-4 py-4 tabular-nums text-xs text-[#489FB5]">
                           {sanitizePlainText(appt.id, 40)}
                         </td>
                         <td className="px-4 py-4">
-                          <p className="font-medium text-[#FFFFFF]">
+                          <p className="font-medium text-[#1A2530]">
                             {sanitizePlainText(appt.name, 120)}
                           </p>
-                          <p className="text-xs tabular-nums text-[#B0B2B4]">
+                          <p className="text-xs tabular-nums text-[#5A6B7C]">
                             {sanitizePlainText(appt.phone, 24)} · {sanitizePlainText(appt.createdAt, 40)}
                           </p>
                           {appt.notes ? (
-                            <p className="mt-1 max-w-xs text-xs text-[#D0D2D5]">
+                            <p className="mt-1 max-w-xs text-xs text-[#5A6B7C]">
                               Notes: {sanitizePlainText(appt.notes, 180)}
                             </p>
                           ) : null}
                           {appt.decisionNote ? (
-                            <p className="mt-0.5 max-w-xs text-[11px] text-[#B7838B]">
+                            <p className="mt-0.5 max-w-xs text-[11px] text-[#489FB5]">
                               Hospital note: {sanitizePlainText(appt.decisionNote, 180)}
                             </p>
                           ) : null}
                         </td>
-                        <td className="px-4 py-4 text-xs text-[#FFFFFF]/85">
+                        <td className="px-4 py-4 text-xs text-[#5A6B7C]">
                           {sanitizePlainText(appt.department, 80)}
                         </td>
-                        <td className="px-4 py-4 tabular-nums text-xs text-[#FFFFFF]/85">
+                        <td className="px-4 py-4 tabular-nums text-xs text-[#5A6B7C]">
                           {sanitizePlainText(appt.preferredDate, 20)}
                         </td>
-                        <td className="px-4 py-4 text-xs text-[#B0B2B4]">
+                        <td className="px-4 py-4 text-xs text-[#5A6B7C]">
                           {sourceLabel(appt.source)}
                         </td>
                         <td className="px-4 py-4">
@@ -1796,10 +1796,10 @@ export function AdminPage({
                                 e.target.value as AppointmentRecord['status']
                               )
                             }
-                            className="h-8 border border-[rgba(255,255,255,0.28)] bg-[#141416] px-2 text-xs text-[#FFFFFF] focus:border-[#B7838B] focus:outline-none"
+                            className="h-8 rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-2 text-xs text-[#1A2530] focus:border-[#489FB5] focus:outline-none"
                           >
                             {APPOINTMENT_STATUSES.map((s) => (
-                              <option key={s} value={s}>
+                              <option key={s} value={s} className="bg-[#FFFFFF] text-[#1A2530]">
                                 {s}
                               </option>
                             ))}
@@ -1811,7 +1811,7 @@ export function AdminPage({
                               type="button"
                               onClick={() => openAppointmentInspector(appt)}
                               title="View full patient details"
-                              className="inline-flex h-8 items-center gap-1 border border-[rgba(255,255,255,0.28)] bg-[#141416] px-2.5 text-[11px] font-medium text-[#FFFFFF] hover:border-[#B7838B] hover:text-[#B7838B]"
+                              className="inline-flex h-8 items-center gap-1 rounded-full border border-[#E1EFF4] bg-[#FFFFFF] px-3 text-[11px] font-medium text-[#1A2530] hover:border-[#82C0CC] hover:bg-[#E8F4F8] hover:text-[#358399]"
                             >
                               <Eye className="h-3 w-3" />
                               Details
@@ -1821,7 +1821,7 @@ export function AdminPage({
                                 <button
                                   type="button"
                                   onClick={() => void handleSetAppointmentStatus(appt.id, 'Confirmed')}
-                                  className="inline-flex h-8 items-center gap-1 border border-[#B7838B] bg-[#B7838B] px-2.5 text-[11px] font-semibold text-[#141416] hover:bg-[#C998A0]"
+                                  className="inline-flex h-8 items-center gap-1 rounded-full border border-[#489FB5] bg-[#489FB5] px-2.5 text-[11px] font-bold text-[#FFFFFF] shadow-[0_4px_14px_rgba(72,159,181,0.25)] transition-colors hover:border-[#358399] hover:bg-[#358399]"
                                 >
                                   <Check className="h-3 w-3" />
                                   Accept
@@ -1829,7 +1829,7 @@ export function AdminPage({
                                 <button
                                   type="button"
                                   onClick={() => void handleSetAppointmentStatus(appt.id, 'Rejected')}
-                                  className="inline-flex h-8 items-center gap-1 border border-[#D9A7AF]/70 bg-[#141416] px-2.5 text-[11px] font-semibold text-[#D9A7AF] hover:bg-[#D9A7AF] hover:text-[#141416]"
+                                  className="inline-flex h-8 items-center gap-1 border rounded-full border-[#FECACA] bg-[#FEF2F2] px-2.5 text-[11px] font-semibold text-[#B91C1C] hover:bg-[#DC2626] hover:text-[#FFFFFF]"
                                 >
                                   <X className="h-3 w-3" />
                                   Reject
@@ -1842,7 +1842,7 @@ export function AdminPage({
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 title="Notify patient on WhatsApp"
-                                className="inline-flex h-8 w-8 items-center justify-center border border-[rgba(255,255,255,0.25)] bg-[#141416] text-[#B7838B] hover:border-[#B7838B]"
+                                className="inline-flex h-8 w-8 items-center justify-center border border-[#C4E4EC] bg-transparent text-[#489FB5] hover:border-[#489FB5]"
                               >
                                 <MessageCircle className="h-3.5 w-3.5" />
                               </a>
@@ -1851,7 +1851,7 @@ export function AdminPage({
                               <a
                                 href={telHref}
                                 title="Call patient"
-                                className="inline-flex h-8 w-8 items-center justify-center border border-[rgba(255,255,255,0.25)] bg-[#141416] text-[#FFFFFF] hover:border-[#B7838B] hover:text-[#B7838B]"
+                                className="inline-flex h-8 w-8 items-center justify-center border border-[#C4E4EC] bg-transparent text-[#1A2530] hover:border-[#489FB5] hover:text-[#489FB5]"
                               >
                                 <Phone className="h-3.5 w-3.5" />
                               </a>
@@ -1860,7 +1860,7 @@ export function AdminPage({
                               <button
                                 type="button"
                                 onClick={() => void handleDeleteAppointment(appt.id)}
-                                className="h-8 border border-[#D9A7AF] bg-[#D9A7AF] px-2.5 text-[11px] font-semibold text-[#141416]"
+                                className="h-8 border rounded-full border-[#DC2626] bg-[#DC2626] px-2.5 text-[11px] font-semibold text-[#FFFFFF] hover:bg-[#B91C1C]"
                               >
                                 Confirm
                               </button>
@@ -1869,7 +1869,7 @@ export function AdminPage({
                                 type="button"
                                 title="Remove record"
                                 onClick={() => setConfirmDeleteAppt(appt.id)}
-                                className="inline-flex h-8 w-8 items-center justify-center border border-[rgba(255,255,255,0.25)] bg-[#141416] text-[#B0B2B4] hover:border-[#D9A7AF] hover:text-[#D9A7AF]"
+                                className="inline-flex h-8 w-8 items-center justify-center border border-[#C4E4EC] rounded-full bg-[#FFFFFF] text-[#5A6B7C] hover:border-[#DC2626]/50 hover:bg-[#FEF2F2] hover:text-[#DC2626]"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
@@ -1889,13 +1889,13 @@ export function AdminPage({
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-1 flex-wrap gap-3">
               <div className="relative min-w-[220px] flex-1">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#B0B2B4]" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5A6B7C]" />
                 <input
                   type="text"
                   value={msgQuery}
                   onChange={(e) => setMsgQuery(e.target.value)}
                   placeholder="Search sender, phone, or message"
-                  className="h-10 w-full border border-[rgba(255,255,255,0.28)] bg-[#141416] pl-9 pr-3 text-xs text-[#FFFFFF] placeholder:text-[#B0B2B4]/60 focus:border-[#B7838B] focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] pl-9 pr-3 text-xs text-[#1A2530] placeholder:text-[#5A6B7C]/65 focus:border-[#489FB5] focus:outline-none"
                 />
               </div>
               <select
@@ -1904,11 +1904,11 @@ export function AdminPage({
                 onChange={(e) =>
                   setMsgStatusFilter(e.target.value as 'All' | ContactMessageRecord['status'])
                 }
-                className="h-10 border border-[rgba(255,255,255,0.28)] bg-[#141416] px-3 text-xs text-[#FFFFFF] focus:border-[#B7838B] focus:outline-none"
+                className="h-10 rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3 text-xs text-[#1A2530] focus:border-[#489FB5] focus:outline-none"
               >
-                <option value="All">All statuses</option>
-                <option value="Open">Open</option>
-                <option value="Reviewed">Reviewed</option>
+                <option value="All" className="bg-[#FFFFFF] text-[#1A2530]">All statuses</option>
+                <option value="Open" className="bg-[#FFFFFF] text-[#1A2530]">Open</option>
+                <option value="Reviewed" className="bg-[#FFFFFF] text-[#1A2530]">Reviewed</option>
               </select>
               <select
                 aria-label="Filter messages by category"
@@ -1916,11 +1916,11 @@ export function AdminPage({
                 onChange={(e) =>
                   setMsgSubjectFilter(e.target.value as 'All' | ContactMessageRecord['subject'])
                 }
-                className="h-10 border border-[rgba(255,255,255,0.28)] bg-[#141416] px-3 text-xs text-[#FFFFFF] focus:border-[#B7838B] focus:outline-none"
+                className="h-10 rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3 text-xs text-[#1A2530] focus:border-[#489FB5] focus:outline-none"
               >
-                <option value="All">All categories</option>
+                <option value="All" className="bg-[#FFFFFF] text-[#1A2530]">All categories</option>
                 {CONTACT_SUBJECTS.map((sub) => (
-                  <option key={sub} value={sub}>
+                  <option key={sub} value={sub} className="bg-[#FFFFFF] text-[#1A2530]">
                     {sub}
                   </option>
                 ))}
@@ -1944,17 +1944,17 @@ export function AdminPage({
                   ])
                 )
               }
-              className="inline-flex h-10 items-center gap-1.5 border border-[rgba(255,255,255,0.28)] bg-[#1b1b1e] px-4 text-xs font-medium text-[#FFFFFF] hover:border-[#B7838B] hover:text-[#B7838B]"
+              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#E1EFF4] bg-[#FFFFFF] px-4 text-xs font-medium text-[#1A2530] hover:border-[#82C0CC] hover:bg-[#E8F4F8] hover:text-[#358399]"
             >
               <Download className="h-3.5 w-3.5" />
               Export CSV
             </button>
           </div>
 
-          <div className="overflow-x-auto border border-[rgba(255,255,255,0.3)] bg-[#1b1b1e]">
+          <div className="overflow-x-auto rounded-2xl border border-[#E1EFF4] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(26,37,48,0.06)] ">
             <table className="w-full min-w-[860px] text-left text-sm">
               <thead>
-                <tr className="border-b border-[rgba(255,255,255,0.2)] text-xs text-[#B0B2B4]">
+                <tr className="border-b border-[#E1EFF4] text-xs text-[#5A6B7C]">
                   <th className="px-4 py-3.5 font-medium">Reference</th>
                   <th className="px-4 py-3.5 font-medium">Sender</th>
                   <th className="px-4 py-3.5 font-medium">Category</th>
@@ -1963,10 +1963,10 @@ export function AdminPage({
                   <th className="px-4 py-3.5 font-medium text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[rgba(255,255,255,0.14)]">
+              <tbody className="divide-y divide-[#E1EFF4]">
                 {filteredMessages.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-5 py-8 text-center text-xs text-[#B0B2B4]">
+                    <td colSpan={6} className="px-5 py-8 text-center text-xs text-[#5A6B7C]">
                       No matching messages found.
                     </td>
                   </tr>
@@ -1975,31 +1975,31 @@ export function AdminPage({
                     const waUrl = buildAdminMessageReplyUrl(msg);
                     const telHref = `tel:${msg.phone.replace(/[^\d+]/g, '')}`;
                     return (
-                      <tr key={msg.id} className="hover:bg-[#222226]">
-                        <td className="px-4 py-4 tabular-nums text-xs text-[#B7838B]">
+                      <tr key={msg.id} className="hover:bg-[#F0F7FA]">
+                        <td className="px-4 py-4 tabular-nums text-xs text-[#489FB5]">
                           {sanitizePlainText(msg.id, 40)}
                         </td>
                         <td className="px-4 py-4">
-                          <p className="font-medium text-[#FFFFFF]">
+                          <p className="font-medium text-[#1A2530]">
                             {sanitizePlainText(msg.name, 120)}
                           </p>
-                          <p className="text-xs tabular-nums text-[#B0B2B4]">
+                          <p className="text-xs tabular-nums text-[#5A6B7C]">
                             {sanitizePlainText(msg.phone, 24)} · {sourceLabel(msg.source)} · {sanitizePlainText(msg.createdAt, 40)}
                           </p>
                         </td>
-                        <td className="px-4 py-4 text-xs text-[#FFFFFF]/85">
+                        <td className="px-4 py-4 text-xs text-[#5A6B7C]">
                           {sanitizePlainText(msg.subject, 60)}
                         </td>
-                        <td className="max-w-xs px-4 py-4 text-xs leading-relaxed text-[#B0B2B4]">
+                        <td className="max-w-xs px-4 py-4 text-xs leading-relaxed text-[#5A6B7C]">
                           {sanitizePlainText(msg.message, 1500)}
                         </td>
-                        <td className="px-4 py-4 text-xs text-[#FFFFFF]">{msg.status}</td>
+                        <td className="px-4 py-4 text-xs text-[#1A2530]">{msg.status}</td>
                         <td className="px-4 py-4 text-right">
                           <div className="inline-flex items-center gap-1.5">
                             <button
                               type="button"
                               onClick={() => openMessageInspector(msg)}
-                              className="inline-flex h-8 items-center gap-1 border border-[rgba(255,255,255,0.28)] bg-[#141416] px-2.5 text-xs text-[#FFFFFF] hover:border-[#B7838B] hover:text-[#B7838B]"
+                              className="inline-flex h-8 items-center gap-1 rounded-full border border-[#E1EFF4] bg-[#FFFFFF] px-2.5 text-xs text-[#1A2530] hover:border-[#82C0CC] hover:bg-[#E8F4F8] hover:text-[#358399]"
                             >
                               <Eye className="h-3 w-3" />
                               Details
@@ -2007,7 +2007,7 @@ export function AdminPage({
                             <button
                               type="button"
                               onClick={() => void handleToggleMessage(msg)}
-                              className="h-8 whitespace-nowrap border border-[rgba(255,255,255,0.28)] bg-[#141416] px-2.5 text-xs text-[#FFFFFF] hover:border-[#B7838B] hover:text-[#B7838B]"
+                              className="h-8 whitespace-nowrap rounded-full border border-[#E1EFF4] bg-[#FFFFFF] px-2.5 text-xs text-[#1A2530] hover:border-[#82C0CC] hover:bg-[#E8F4F8] hover:text-[#358399]"
                             >
                               {msg.status === 'Open' ? 'Mark reviewed' : 'Reopen'}
                             </button>
@@ -2017,7 +2017,7 @@ export function AdminPage({
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 title="Reply on WhatsApp"
-                                className="inline-flex h-8 w-8 items-center justify-center border border-[rgba(255,255,255,0.25)] bg-[#141416] text-[#B7838B] hover:border-[#B7838B]"
+                                className="inline-flex h-8 w-8 items-center justify-center border border-[#C4E4EC] bg-transparent text-[#489FB5] hover:border-[#489FB5]"
                               >
                                 <MessageCircle className="h-3.5 w-3.5" />
                               </a>
@@ -2026,7 +2026,7 @@ export function AdminPage({
                               <a
                                 href={telHref}
                                 title="Call sender"
-                                className="inline-flex h-8 w-8 items-center justify-center border border-[rgba(255,255,255,0.25)] bg-[#141416] text-[#FFFFFF] hover:border-[#B7838B] hover:text-[#B7838B]"
+                                className="inline-flex h-8 w-8 items-center justify-center border border-[#C4E4EC] bg-transparent text-[#1A2530] hover:border-[#489FB5] hover:text-[#489FB5]"
                               >
                                 <Phone className="h-3.5 w-3.5" />
                               </a>
@@ -2035,7 +2035,7 @@ export function AdminPage({
                               <button
                                 type="button"
                                 onClick={() => void handleDeleteMessage(msg.id)}
-                                className="h-8 border border-[#D9A7AF] bg-[#D9A7AF] px-2.5 text-[11px] font-semibold text-[#141416]"
+                                className="h-8 border rounded-full border-[#DC2626] bg-[#DC2626] px-2.5 text-[11px] font-semibold text-[#FFFFFF] hover:bg-[#B91C1C]"
                               >
                                 Confirm
                               </button>
@@ -2044,7 +2044,7 @@ export function AdminPage({
                                 type="button"
                                 title="Remove message"
                                 onClick={() => setConfirmDeleteMsg(msg.id)}
-                                className="inline-flex h-8 w-8 items-center justify-center border border-[rgba(255,255,255,0.25)] bg-[#141416] text-[#B0B2B4] hover:border-[#D9A7AF] hover:text-[#D9A7AF]"
+                                className="inline-flex h-8 w-8 items-center justify-center border border-[#C4E4EC] rounded-full bg-[#FFFFFF] text-[#5A6B7C] hover:border-[#DC2626]/50 hover:bg-[#FEF2F2] hover:text-[#DC2626]"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
@@ -2060,29 +2060,29 @@ export function AdminPage({
           </div>
         </div>
       ) : activeTab === 'live' ? (
-        <div className="mt-6 border border-[rgba(255,255,255,0.3)] bg-[#1b1b1e] p-6 sm:p-8">
-          <div className="flex items-center gap-2.5 text-[#B7838B]">
+        <div className="mt-6 rounded-2xl border border-[#E1EFF4] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(26,37,48,0.06)] p-6 sm:p-8">
+          <div className="flex items-center gap-2.5 text-[#489FB5]">
             <Activity className="h-4 w-4" />
-            <h2 className="text-sm font-semibold text-[#FFFFFF]">
+            <h2 className="text-sm font-semibold text-[#1A2530]">
               Real-Time Registration &amp; Desk Activity
             </h2>
           </div>
-          <p className="mt-2 text-xs text-[#B0B2B4]">
+          <p className="mt-2 text-xs text-[#5A6B7C]">
             Any appointment or message submitted through the website database or WhatsApp flow appears here instantaneously without refreshing.
           </p>
-          <ul className="mt-6 divide-y divide-[rgba(255,255,255,0.14)] border-t border-[rgba(255,255,255,0.18)]">
+          <ul className="mt-6 divide-y divide-[#E1EFF4] border-t border-[#E1EFF4]">
             {liveFeed.length === 0 ? (
-              <li className="py-8 text-center text-xs text-[#B0B2B4]">
+              <li className="py-8 text-center text-xs text-[#5A6B7C]">
                 Waiting for live incoming events...
               </li>
             ) : (
               liveFeed.map((item) => (
                 <li key={item.id} className="flex flex-col justify-between gap-2 py-3.5 sm:flex-row sm:items-center">
                   <div>
-                    <p className="text-sm font-medium text-[#FFFFFF]">{item.label}</p>
-                    <p className="text-xs text-[#B0B2B4]">{item.detail}</p>
+                    <p className="text-sm font-medium text-[#1A2530]">{item.label}</p>
+                    <p className="text-xs text-[#5A6B7C]">{item.detail}</p>
                   </div>
-                  <span className="shrink-0 text-xs tabular-nums text-[#B7838B]">{item.time}</span>
+                  <span className="shrink-0 text-xs tabular-nums text-[#489FB5]">{item.time}</span>
                 </li>
               ))
             )}
@@ -2090,19 +2090,19 @@ export function AdminPage({
         </div>
       ) : activeTab === 'team' ? (
         <div className="mt-6 space-y-4">
-          <div className="border border-[rgba(255,255,255,0.22)] bg-[#1b1b1e] p-5 text-xs leading-relaxed text-[#B0B2B4]">
+          <div className="rounded-2xl border border-[#E1EFF4] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(26,37,48,0.06)] p-5 text-xs leading-relaxed text-[#5A6B7C]">
             <div className="flex items-start gap-2.5">
-              <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#B7838B]" />
+              <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#489FB5]" />
               <p>
-                Everyone who enrolls on the Admin Desk appears here with their role and timestamp. You can immediately revoke access for any member below. When you are ready to enable passwords, set <span className="text-[#FFFFFF]">ADMIN_PASSWORD</span> on the server or enable Supabase Auth sign-in.
+                Everyone who enrolls on the Admin Desk appears here with their role and timestamp. You can immediately revoke access for any member below. When you are ready to enable passwords, set <span className="text-[#1A2530]">ADMIN_PASSWORD</span> on the server or enable Supabase Auth sign-in.
               </p>
             </div>
           </div>
 
-          <div className="overflow-x-auto border border-[rgba(255,255,255,0.3)] bg-[#1b1b1e]">
+          <div className="overflow-x-auto rounded-2xl border border-[#E1EFF4] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(26,37,48,0.06)] ">
             <table className="w-full min-w-[740px] text-left text-sm">
               <thead>
-                <tr className="border-b border-[rgba(255,255,255,0.2)] text-xs text-[#B0B2B4]">
+                <tr className="border-b border-[#E1EFF4] text-xs text-[#5A6B7C]">
                   <th className="px-4 py-3.5 font-medium">ID</th>
                   <th className="px-4 py-3.5 font-medium">Member</th>
                   <th className="px-4 py-3.5 font-medium">Desk Role</th>
@@ -2112,48 +2112,48 @@ export function AdminPage({
                   <th className="px-4 py-3.5 font-medium text-right">Access</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[rgba(255,255,255,0.14)]">
+              <tbody className="divide-y divide-[#E1EFF4]">
                 {team.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-5 py-8 text-center text-xs text-[#B0B2B4]">
+                    <td colSpan={7} className="px-5 py-8 text-center text-xs text-[#5A6B7C]">
                       No enrolled staff yet.
                     </td>
                   </tr>
                 ) : (
                   team.map((member) => (
-                    <tr key={member.id} className="hover:bg-[#222226]">
-                      <td className="px-4 py-4 tabular-nums text-xs text-[#B7838B]">
+                    <tr key={member.id} className="hover:bg-[#F0F7FA]">
+                      <td className="px-4 py-4 tabular-nums text-xs text-[#489FB5]">
                         {sanitizePlainText(member.id, 30)}
                       </td>
                       <td className="px-4 py-4">
-                        <p className="font-medium text-[#FFFFFF]">
+                        <p className="font-medium text-[#1A2530]">
                           {sanitizePlainText(member.name, 120)}
                         </p>
-                        <p className="text-xs text-[#B0B2B4]">
+                        <p className="text-xs text-[#5A6B7C]">
                           {sanitizePlainText(member.phone, 24)}
                           {member.email ? ` · ${sanitizePlainText(member.email, 160)}` : ''}
                         </p>
                       </td>
-                      <td className="px-4 py-4 text-xs text-[#FFFFFF]/85">
+                      <td className="px-4 py-4 text-xs text-[#5A6B7C]">
                         {sanitizePlainText(member.roleLabel, 80)}
                       </td>
-                      <td className="px-4 py-4 text-xs capitalize text-[#B7838B]">
+                      <td className="px-4 py-4 text-xs capitalize text-[#489FB5]">
                         {member.accessLevel}
                       </td>
-                      <td className="px-4 py-4 text-xs text-[#B0B2B4]">
+                      <td className="px-4 py-4 text-xs text-[#5A6B7C]">
                         {sanitizePlainText(member.enrolledAt, 40)}
                       </td>
-                      <td className="px-4 py-4 text-xs capitalize text-[#FFFFFF]">
+                      <td className="px-4 py-4 text-xs capitalize text-[#1A2530]">
                         {member.status}
                       </td>
                       <td className="px-4 py-4 text-right">
                         {member.id === adminUser.enrollmentId ? (
-                          <span className="text-xs text-[#B0B2B4]">Current session</span>
+                          <span className="text-xs text-[#5A6B7C]">Current session</span>
                         ) : (
                           <button
                             type="button"
                             onClick={() => void handleUpdateMemberStatus(member)}
-                            className="h-8 border border-[rgba(255,255,255,0.28)] bg-[#141416] px-3 text-xs text-[#FFFFFF] hover:border-[#B7838B] hover:text-[#B7838B]"
+                            className="h-8 rounded-full border border-[#E1EFF4] bg-[#FFFFFF] px-3 text-xs text-[#1A2530] hover:border-[#82C0CC] hover:bg-[#E8F4F8] hover:text-[#358399]"
                           >
                             {member.status === 'active' ? 'Revoke' : 'Restore'}
                           </button>
@@ -2170,18 +2170,18 @@ export function AdminPage({
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <form
             onSubmit={handleSaveSettings}
-            className="border border-[rgba(255,255,255,0.3)] bg-[#1b1b1e] p-6 sm:p-8 lg:col-span-7"
+            className="rounded-2xl border border-[#E1EFF4] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(26,37,48,0.06)] p-6 sm:p-8 lg:col-span-7"
           >
-            <h2 className="font-display text-2xl font-medium text-[#FFFFFF]">
+            <h2 className="font-display text-2xl font-medium text-[#1A2530]">
               WhatsApp Desk Configuration
             </h2>
-            <p className="mt-2 text-xs leading-relaxed text-[#B0B2B4]">
+            <p className="mt-2 text-xs leading-relaxed text-[#5A6B7C]">
               Changes saved here immediately update the WhatsApp number used on both the Book Appointment and Contact pages so patients reach the active desk line.
             </p>
 
             <div className="mt-6 space-y-5">
               <div>
-                <label htmlFor="wa-number" className="block text-sm font-medium text-[#FFFFFF]">
+                <label htmlFor="wa-number" className="block text-sm font-medium text-[#1A2530]">
                   Hospital WhatsApp number (with country code)
                 </label>
                 <input
@@ -2190,12 +2190,12 @@ export function AdminPage({
                   value={whatsappInput}
                   onChange={(e) => setWhatsappInput(e.target.value)}
                   placeholder="919457605483"
-                  className="mt-2 h-11 w-full border border-[rgba(255,255,255,0.3)] bg-[#141416] px-3.5 text-sm tabular-nums text-[#FFFFFF] focus:border-[#B7838B] focus:outline-none"
+                  className="mt-2 h-11 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3.5 text-sm tabular-nums text-[#1A2530] focus:border-[#489FB5] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="desk-label" className="block text-sm font-medium text-[#FFFFFF]">
+                <label htmlFor="desk-label" className="block text-sm font-medium text-[#1A2530]">
                   Desk label
                 </label>
                 <input
@@ -2204,47 +2204,47 @@ export function AdminPage({
                   value={deskLabelInput}
                   onChange={(e) => setDeskLabelInput(e.target.value)}
                   placeholder="Rehnuma Cosmos 24x7 Reception"
-                  className="mt-2 h-11 w-full border border-[rgba(255,255,255,0.3)] bg-[#141416] px-3.5 text-sm text-[#FFFFFF] focus:border-[#B7838B] focus:outline-none"
+                  className="mt-2 h-11 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3.5 text-sm text-[#1A2530] focus:border-[#489FB5] focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={savingSettings}
-                className="inline-flex min-h-[44px] items-center justify-center border border-[#B7838B] bg-[#B7838B] px-6 py-2.5 text-sm font-semibold text-[#141416] hover:bg-[#C998A0] disabled:opacity-60"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#489FB5] bg-[#489FB5] px-6 py-2.5 text-sm font-bold text-[#FFFFFF] shadow-[0_4px_14px_rgba(72,159,181,0.25)] transition-colors hover:border-[#358399] hover:bg-[#358399] disabled:opacity-60"
               >
                 {savingSettings ? 'Saving...' : 'Save WhatsApp Settings'}
               </button>
             </div>
           </form>
 
-          <div className="border border-[rgba(255,255,255,0.3)] bg-[#1b1b1e] p-6 sm:p-8 lg:col-span-5">
-            <div className="flex items-center gap-2.5 text-[#B7838B]">
+          <div className="rounded-2xl border border-[#E1EFF4] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(26,37,48,0.06)] p-6 sm:p-8 lg:col-span-5">
+            <div className="flex items-center gap-2.5 text-[#489FB5]">
               <Database className="h-4 w-4" />
-              <h2 className="text-sm font-semibold text-[#FFFFFF]">
+              <h2 className="text-sm font-semibold text-[#1A2530]">
                 Supabase PostgreSQL Connection
               </h2>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-[#B0B2B4]">
+            <p className="mt-3 text-xs leading-relaxed text-[#5A6B7C]">
               Active storage:{' '}
-              <span className="font-semibold text-[#FFFFFF]">
+              <span className="font-semibold text-[#1A2530]">
                 {settings.storageBackend === 'supabase'
                   ? 'Connected to Supabase PostgreSQL'
                   : 'Live Server Store (ready for Supabase keys)'}
               </span>
             </p>
-            <ol className="mt-5 space-y-3 border-t border-[rgba(255,255,255,0.18)] pt-4 text-xs leading-relaxed text-[#D0D2D5]">
-              <li>1. Create a Supabase project and run <span className="text-[#FFFFFF]">supabase/schema.sql</span> in the SQL Editor (enables RLS, blocks public reads, and turns on Realtime).</li>
-              <li>2. Set server-only environment variables <span className="text-[#FFFFFF]">SUPABASE_URL</span> and <span className="text-[#FFFFFF]">SUPABASE_SERVICE_ROLE_KEY</span> in your hosting settings (never prefix with VITE_).</li>
-              <li>3. Whenever you want password protection turned back on, set <span className="text-[#FFFFFF]">ADMIN_PASSWORD</span> on the server.</li>
+            <ol className="mt-5 space-y-3 border-t border-[#E1EFF4] pt-4 text-xs leading-relaxed text-[#5A6B7C]">
+              <li>1. Create a Supabase project and run <span className="text-[#1A2530]">supabase/schema.sql</span> in the SQL Editor (enables RLS, blocks public reads, and turns on Realtime).</li>
+              <li>2. Set server-only environment variables <span className="text-[#1A2530]">SUPABASE_URL</span> and <span className="text-[#1A2530]">SUPABASE_SERVICE_ROLE_KEY</span> in your hosting settings (never prefix with VITE_).</li>
+              <li>3. Whenever you want password protection turned back on, set <span className="text-[#1A2530]">ADMIN_PASSWORD</span> on the server.</li>
             </ol>
           </div>
         </div>
       ) : (
-        <div className="mt-6 overflow-x-auto border border-[rgba(255,255,255,0.3)] bg-[#1b1b1e]">
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-[#E1EFF4] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(26,37,48,0.06)] ">
           <table className="w-full min-w-[700px] text-left text-sm">
             <thead>
-              <tr className="border-b border-[rgba(255,255,255,0.2)] text-xs text-[#B0B2B4]">
+              <tr className="border-b border-[#E1EFF4] text-xs text-[#5A6B7C]">
                 <th className="px-4 py-3.5 font-medium">Time</th>
                 <th className="px-4 py-3.5 font-medium">Actor</th>
                 <th className="px-4 py-3.5 font-medium">Action</th>
@@ -2252,29 +2252,29 @@ export function AdminPage({
                 <th className="px-4 py-3.5 font-medium">Detail</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[rgba(255,255,255,0.14)]">
+            <tbody className="divide-y divide-[#E1EFF4]">
               {auditLogs.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-5 py-8 text-center text-xs text-[#B0B2B4]">
+                  <td colSpan={5} className="px-5 py-8 text-center text-xs text-[#5A6B7C]">
                     No audit activity recorded yet.
                   </td>
                 </tr>
               ) : (
                 auditLogs.map((entry) => (
-                  <tr key={entry.id} className="hover:bg-[#222226]">
-                    <td className="px-4 py-3.5 tabular-nums text-xs text-[#B7838B]">
+                  <tr key={entry.id} className="hover:bg-[#F0F7FA]">
+                    <td className="px-4 py-3.5 tabular-nums text-xs text-[#489FB5]">
                       {sanitizePlainText(entry.createdAt, 40)}
                     </td>
-                    <td className="px-4 py-3.5 text-xs font-medium text-[#FFFFFF]">
+                    <td className="px-4 py-3.5 text-xs font-medium text-[#1A2530]">
                       {sanitizePlainText(entry.actor, 120)}
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-[#FFFFFF]/85">
+                    <td className="px-4 py-3.5 text-xs text-[#5A6B7C]">
                       {sanitizePlainText(entry.action, 80)}
                     </td>
-                    <td className="px-4 py-3.5 tabular-nums text-xs text-[#B0B2B4]">
+                    <td className="px-4 py-3.5 tabular-nums text-xs text-[#5A6B7C]">
                       {sanitizePlainText(entry.target, 80)}
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-[#B0B2B4]">
+                    <td className="px-4 py-3.5 text-xs text-[#5A6B7C]">
                       {sanitizePlainText(entry.detail, 500)}
                     </td>
                   </tr>
@@ -2292,23 +2292,23 @@ export function AdminPage({
           role="dialog"
           aria-modal="true"
           aria-label="Full record details"
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#1A2530]/40 p-4 backdrop-blur-sm"
           onClick={(e) => {
             if (e.target === e.currentTarget) setInspected(null);
           }}
         >
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto border border-[rgba(255,255,255,0.32)] border-t-2 border-t-[#B7838B] bg-[#1b1b1e] p-6 sm:p-8">
-            <div className="flex items-start justify-between gap-4 border-b border-[rgba(255,255,255,0.18)] pb-4">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E1EFF4] border-t-4 border-t-[#489FB5] bg-[#FFFFFF] shadow-[0_14px_34px_rgba(26,37,48,0.12)] p-6 sm:p-8">
+            <div className="flex items-start justify-between gap-4 border-b border-[#E1EFF4] pb-4">
               <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-[#B7838B]">
+                <p className="text-xs font-medium uppercase tracking-wide text-[#489FB5]">
                   {inspected.kind === 'appointment'
                     ? 'Complete Patient Registration Record'
                     : 'Complete Contact Enquiry Record'}
                 </p>
-                <h2 className="mt-1 font-display text-2xl font-medium text-[#FFFFFF]">
+                <h2 className="mt-1 font-display text-2xl font-medium text-[#1A2530]">
                   {sanitizePlainText(inspected.data.name, 120)}
                 </h2>
-                <p className="mt-0.5 text-xs tabular-nums text-[#B0B2B4]">
+                <p className="mt-0.5 text-xs tabular-nums text-[#5A6B7C]">
                   Reference: {sanitizePlainText(inspected.data.id, 40)}
                 </p>
               </div>
@@ -2316,7 +2316,7 @@ export function AdminPage({
                 type="button"
                 onClick={() => setInspected(null)}
                 aria-label="Close record details"
-                className="inline-flex h-9 w-9 items-center justify-center border border-[rgba(255,255,255,0.28)] bg-[#141416] text-[#B0B2B4] hover:border-[#B7838B] hover:text-[#FFFFFF]"
+                className="inline-flex h-9 w-9 items-center justify-center border border-[#C4E4EC] bg-transparent text-[#5A6B7C] hover:border-[#489FB5] hover:text-[#1A2530]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -2325,37 +2325,37 @@ export function AdminPage({
             {inspected.kind === 'appointment' ? (
               <div className="mt-5 space-y-5">
                 <dl className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
-                  <div className="border border-[rgba(255,255,255,0.14)] bg-[#141416] p-3.5">
-                    <dt className="text-[11px] text-[#B0B2B4]">Patient Full Name</dt>
-                    <dd className="mt-1 font-medium text-[#FFFFFF]">{sanitizePlainText(inspected.data.name, 120)}</dd>
+                  <div className="rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] p-3.5">
+                    <dt className="text-[11px] text-[#5A6B7C]">Patient Full Name</dt>
+                    <dd className="mt-1 font-medium text-[#1A2530]">{sanitizePlainText(inspected.data.name, 120)}</dd>
                   </div>
-                  <div className="border border-[rgba(255,255,255,0.14)] bg-[#141416] p-3.5">
-                    <dt className="text-[11px] text-[#B0B2B4]">Mobile / WhatsApp Number</dt>
-                    <dd className="mt-1 font-medium tabular-nums text-[#FFFFFF]">{sanitizePlainText(inspected.data.phone, 24)}</dd>
+                  <div className="rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] p-3.5">
+                    <dt className="text-[11px] text-[#5A6B7C]">Mobile / WhatsApp Number</dt>
+                    <dd className="mt-1 font-medium tabular-nums text-[#1A2530]">{sanitizePlainText(inspected.data.phone, 24)}</dd>
                   </div>
-                  <div className="border border-[rgba(255,255,255,0.14)] bg-[#141416] p-3.5">
-                    <dt className="text-[11px] text-[#B0B2B4]">Department</dt>
-                    <dd className="mt-1 text-[#FFFFFF]">{sanitizePlainText(inspected.data.department, 80)}</dd>
+                  <div className="rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] p-3.5">
+                    <dt className="text-[11px] text-[#5A6B7C]">Department</dt>
+                    <dd className="mt-1 text-[#1A2530]">{sanitizePlainText(inspected.data.department, 80)}</dd>
                   </div>
-                  <div className="border border-[rgba(255,255,255,0.14)] bg-[#141416] p-3.5">
-                    <dt className="text-[11px] text-[#B0B2B4]">Preferred Visit Date</dt>
-                    <dd className="mt-1 tabular-nums text-[#FFFFFF]">{sanitizePlainText(inspected.data.preferredDate, 20)}</dd>
+                  <div className="rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] p-3.5">
+                    <dt className="text-[11px] text-[#5A6B7C]">Preferred Visit Date</dt>
+                    <dd className="mt-1 tabular-nums text-[#1A2530]">{sanitizePlainText(inspected.data.preferredDate, 20)}</dd>
                   </div>
-                  <div className="border border-[rgba(255,255,255,0.14)] bg-[#141416] p-3.5">
-                    <dt className="text-[11px] text-[#B0B2B4]">Registration Channel</dt>
-                    <dd className="mt-1 text-[#FFFFFF]">{sourceLabel(inspected.data.source)}</dd>
+                  <div className="rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] p-3.5">
+                    <dt className="text-[11px] text-[#5A6B7C]">Registration Channel</dt>
+                    <dd className="mt-1 text-[#1A2530]">{sourceLabel(inspected.data.source)}</dd>
                   </div>
-                  <div className="border border-[rgba(255,255,255,0.14)] bg-[#141416] p-3.5">
-                    <dt className="text-[11px] text-[#B0B2B4]">Current Status</dt>
-                    <dd className="mt-1 font-semibold text-[#B7838B]">{inspected.data.status}</dd>
+                  <div className="rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] p-3.5">
+                    <dt className="text-[11px] text-[#5A6B7C]">Current Status</dt>
+                    <dd className="mt-1 font-semibold text-[#489FB5]">{inspected.data.status}</dd>
                   </div>
-                  <div className="border border-[rgba(255,255,255,0.14)] bg-[#141416] p-3.5">
-                    <dt className="text-[11px] text-[#B0B2B4]">Submitted At</dt>
-                    <dd className="mt-1 tabular-nums text-[#D0D2D5]">{sanitizePlainText(inspected.data.createdAt, 40)}</dd>
+                  <div className="rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] p-3.5">
+                    <dt className="text-[11px] text-[#5A6B7C]">Submitted At</dt>
+                    <dd className="mt-1 tabular-nums text-[#5A6B7C]">{sanitizePlainText(inspected.data.createdAt, 40)}</dd>
                   </div>
-                  <div className="border border-[rgba(255,255,255,0.14)] bg-[#141416] p-3.5">
-                    <dt className="text-[11px] text-[#B0B2B4]">Last Updated</dt>
-                    <dd className="mt-1 tabular-nums text-[#D0D2D5]">
+                  <div className="rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] p-3.5">
+                    <dt className="text-[11px] text-[#5A6B7C]">Last Updated</dt>
+                    <dd className="mt-1 tabular-nums text-[#5A6B7C]">
                       {inspected.data.updatedAt
                         ? new Date(inspected.data.updatedAt).toLocaleString('en-IN')
                         : sanitizePlainText(inspected.data.createdAt, 40)}
@@ -2363,9 +2363,9 @@ export function AdminPage({
                   </div>
                 </dl>
 
-                <div className="border border-[rgba(255,255,255,0.18)] bg-[#141416] p-4">
-                  <p className="text-[11px] text-[#B0B2B4]">Patient Notes / Symptoms</p>
-                  <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-[#FFFFFF]">
+                <div className="rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] p-4">
+                  <p className="text-[11px] text-[#5A6B7C]">Patient Notes / Symptoms</p>
+                  <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-[#1A2530]">
                     {inspected.data.notes
                       ? sanitizePlainText(inspected.data.notes, 500)
                       : 'No notes or symptoms entered by the patient.'}
@@ -2373,7 +2373,7 @@ export function AdminPage({
                 </div>
 
                 <div>
-                  <label htmlFor="inspector-decision-note" className="block text-xs font-medium text-[#FFFFFF]">
+                  <label htmlFor="inspector-decision-note" className="block text-xs font-medium text-[#1A2530]">
                     Hospital decision note (visible on patient’s live notification tracker)
                   </label>
                   <input
@@ -2382,7 +2382,7 @@ export function AdminPage({
                     value={decisionNoteDraft}
                     onChange={(e) => setDecisionNoteDraft(e.target.value)}
                     placeholder="e.g. Arrive at 10:30 AM, Room 2 — or call reception to reschedule"
-                    className="mt-2 h-10 w-full border border-[rgba(255,255,255,0.28)] bg-[#141416] px-3 text-xs text-[#FFFFFF] placeholder:text-[#B0B2B4]/55 focus:border-[#B7838B] focus:outline-none"
+                    className="mt-2 h-10 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3 text-xs text-[#1A2530] placeholder:text-[#5A6B7C]/65 focus:border-[#489FB5] focus:outline-none"
                   />
                 </div>
 
@@ -2390,7 +2390,7 @@ export function AdminPage({
                   <button
                     type="button"
                     onClick={() => void handleSetAppointmentStatus(inspected.data.id, 'Confirmed', decisionNoteDraft)}
-                    className="inline-flex h-10 items-center gap-1.5 border border-[#B7838B] bg-[#B7838B] px-4 text-xs font-semibold text-[#141416] hover:bg-[#C998A0]"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#489FB5] bg-[#489FB5] px-4 text-xs font-semibold text-[#FFFFFF] shadow-[0_4px_14px_rgba(72,159,181,0.25)] transition-colors hover:border-[#358399] hover:bg-[#358399]"
                   >
                     <Check className="h-3.5 w-3.5" />
                     Accept &amp; Save Note
@@ -2398,7 +2398,7 @@ export function AdminPage({
                   <button
                     type="button"
                     onClick={() => void handleSetAppointmentStatus(inspected.data.id, 'Rejected', decisionNoteDraft)}
-                    className="inline-flex h-10 items-center gap-1.5 border border-[#D9A7AF] bg-[#141416] px-4 text-xs font-semibold text-[#D9A7AF] hover:bg-[#D9A7AF] hover:text-[#141416]"
+                    className="inline-flex h-10 items-center gap-1.5 border rounded-full border-[#FECACA] bg-[#FEF2F2] px-4 text-xs font-semibold text-[#B91C1C] hover:bg-[#DC2626] hover:text-[#FFFFFF]"
                   >
                     <X className="h-3.5 w-3.5" />
                     Reject &amp; Save Note
@@ -2407,16 +2407,16 @@ export function AdminPage({
                     href={buildAdminAppointmentReplyUrl(inspected.data)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-10 items-center gap-1.5 border border-[rgba(255,255,255,0.28)] bg-[#141416] px-4 text-xs font-medium text-[#FFFFFF] hover:border-[#B7838B] hover:text-[#B7838B]"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#E1EFF4] bg-[#FFFFFF] px-4 text-xs font-medium text-[#1A2530] hover:border-[#82C0CC] hover:bg-[#E8F4F8] hover:text-[#358399]"
                   >
-                    <MessageCircle className="h-3.5 w-3.5 text-[#B7838B]" />
+                    <MessageCircle className="h-3.5 w-3.5 text-[#489FB5]" />
                     WhatsApp Patient
                   </a>
                   <a
                     href={`tel:${inspected.data.phone.replace(/[^\d+]/g, '')}`}
-                    className="inline-flex h-10 items-center gap-1.5 border border-[rgba(255,255,255,0.28)] bg-[#141416] px-4 text-xs font-medium text-[#FFFFFF] hover:border-[#B7838B] hover:text-[#B7838B]"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#E1EFF4] bg-[#FFFFFF] px-4 text-xs font-medium text-[#1A2530] hover:border-[#82C0CC] hover:bg-[#E8F4F8] hover:text-[#358399]"
                   >
-                    <Phone className="h-3.5 w-3.5 text-[#B7838B]" />
+                    <Phone className="h-3.5 w-3.5 text-[#489FB5]" />
                     Call
                   </a>
                 </div>
@@ -2424,26 +2424,26 @@ export function AdminPage({
             ) : (
               <div className="mt-5 space-y-5">
                 <dl className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
-                  <div className="border border-[rgba(255,255,255,0.14)] bg-[#141416] p-3.5">
-                    <dt className="text-[11px] text-[#B0B2B4]">Sender Name</dt>
-                    <dd className="mt-1 font-medium text-[#FFFFFF]">{sanitizePlainText(inspected.data.name, 120)}</dd>
+                  <div className="rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] p-3.5">
+                    <dt className="text-[11px] text-[#5A6B7C]">Sender Name</dt>
+                    <dd className="mt-1 font-medium text-[#1A2530]">{sanitizePlainText(inspected.data.name, 120)}</dd>
                   </div>
-                  <div className="border border-[rgba(255,255,255,0.14)] bg-[#141416] p-3.5">
-                    <dt className="text-[11px] text-[#B0B2B4]">Mobile Number</dt>
-                    <dd className="mt-1 tabular-nums text-[#FFFFFF]">{sanitizePlainText(inspected.data.phone, 24)}</dd>
+                  <div className="rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] p-3.5">
+                    <dt className="text-[11px] text-[#5A6B7C]">Mobile Number</dt>
+                    <dd className="mt-1 tabular-nums text-[#1A2530]">{sanitizePlainText(inspected.data.phone, 24)}</dd>
                   </div>
-                  <div className="border border-[rgba(255,255,255,0.14)] bg-[#141416] p-3.5">
-                    <dt className="text-[11px] text-[#B0B2B4]">Category</dt>
-                    <dd className="mt-1 text-[#FFFFFF]">{sanitizePlainText(inspected.data.subject, 60)}</dd>
+                  <div className="rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] p-3.5">
+                    <dt className="text-[11px] text-[#5A6B7C]">Category</dt>
+                    <dd className="mt-1 text-[#1A2530]">{sanitizePlainText(inspected.data.subject, 60)}</dd>
                   </div>
-                  <div className="border border-[rgba(255,255,255,0.14)] bg-[#141416] p-3.5">
-                    <dt className="text-[11px] text-[#B0B2B4]">Submitted At</dt>
-                    <dd className="mt-1 tabular-nums text-[#D0D2D5]">{sanitizePlainText(inspected.data.createdAt, 40)}</dd>
+                  <div className="rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] p-3.5">
+                    <dt className="text-[11px] text-[#5A6B7C]">Submitted At</dt>
+                    <dd className="mt-1 tabular-nums text-[#5A6B7C]">{sanitizePlainText(inspected.data.createdAt, 40)}</dd>
                   </div>
                 </dl>
-                <div className="border border-[rgba(255,255,255,0.18)] bg-[#141416] p-4">
-                  <p className="text-[11px] text-[#B0B2B4]">Full Message</p>
-                  <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-[#FFFFFF]">
+                <div className="rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] p-4">
+                  <p className="text-[11px] text-[#5A6B7C]">Full Message</p>
+                  <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-[#1A2530]">
                     {sanitizePlainText(inspected.data.message, 1500)}
                   </p>
                 </div>
@@ -2451,24 +2451,24 @@ export function AdminPage({
             )}
 
             {/* Filtered Activity History for this specific reference ID */}
-            <div className="mt-6 border-t border-[rgba(255,255,255,0.18)] pt-4">
-              <h3 className="text-xs font-semibold text-[#FFFFFF]">
+            <div className="mt-6 border-t border-[#E1EFF4] pt-4">
+              <h3 className="text-xs font-semibold text-[#1A2530]">
                 Activity history for {sanitizePlainText(inspected.data.id, 40)}
               </h3>
               <ul className="mt-3 space-y-2 text-xs">
                 {auditLogs.filter((l) => l.target === inspected.data.id).length === 0 ? (
-                  <li className="text-[#B0B2B4]">No recorded activity entries for this reference yet.</li>
+                  <li className="text-[#5A6B7C]">No recorded activity entries for this reference yet.</li>
                 ) : (
                   auditLogs
                     .filter((l) => l.target === inspected.data.id)
                     .map((l) => (
-                      <li key={l.id} className="flex flex-col justify-between gap-1 border border-[rgba(255,255,255,0.12)] bg-[#141416] px-3 py-2 sm:flex-row sm:items-center">
+                      <li key={l.id} className="flex flex-col justify-between gap-1 rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3 py-2 sm:flex-row sm:items-center">
                         <div>
-                          <span className="font-medium text-[#FFFFFF]">{sanitizePlainText(l.actor, 100)}</span>{' '}
-                          <span className="text-[#B7838B]">{sanitizePlainText(l.action.replaceAll('_', ' '), 80)}</span>{' '}
-                          <span className="text-[#B0B2B4]">— {sanitizePlainText(l.detail, 300)}</span>
+                          <span className="font-medium text-[#1A2530]">{sanitizePlainText(l.actor, 100)}</span>{' '}
+                          <span className="text-[#489FB5]">{sanitizePlainText(l.action.replaceAll('_', ' '), 80)}</span>{' '}
+                          <span className="text-[#5A6B7C]">— {sanitizePlainText(l.detail, 300)}</span>
                         </div>
-                        <span className="shrink-0 tabular-nums text-[#B0B2B4]">{sanitizePlainText(l.createdAt, 40)}</span>
+                        <span className="shrink-0 tabular-nums text-[#5A6B7C]">{sanitizePlainText(l.createdAt, 40)}</span>
                       </li>
                     ))
                 )}

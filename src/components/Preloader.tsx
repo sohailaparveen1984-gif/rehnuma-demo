@@ -152,7 +152,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
       initial="initial"
       animate={isExiting ? 'exit' : 'initial'}
       className={`fixed inset-0 z-[999] flex h-screen w-screen items-center justify-center ${
-        dimension.width > 0 ? 'bg-transparent' : 'bg-[#0B0B0D]'
+        dimension.width > 0 ? 'bg-transparent' : 'bg-[#F0F7FA]'
       } ${isExiting ? 'pointer-events-none' : 'pointer-events-auto'}`}
     >
       {dimension.width > 0 && (
@@ -161,11 +161,11 @@ export function Preloader({ onComplete }: PreloaderProps) {
             variants={textVariants}
             initial="initial"
             animate={isExiting ? 'exit' : 'enter'}
-            className="absolute z-10 flex items-center text-4xl font-medium tracking-tight text-[#FFFFFF] md:text-5xl lg:text-6xl"
+            className="absolute z-10 flex items-center text-4xl font-medium tracking-tight text-[#1A2530] md:text-5xl lg:text-6xl"
           >
             <span
               aria-hidden="true"
-              className="mr-3 block h-2.5 w-2.5 rounded-full bg-[#B7838B]"
+              className="mr-3 block h-2.5 w-2.5 rounded-full bg-[#489FB5]"
             />
             {GREETING_WORDS[index]}
           </motion.p>
@@ -178,7 +178,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
               variants={curveVariants}
               initial="initial"
               animate={isExiting ? 'exit' : 'initial'}
-              fill="#0B0B0D"
+              fill="#F0F7FA"
             />
           </svg>
         </>

@@ -230,15 +230,15 @@ export default function App() {
   return (
     <div
       data-route={route}
-      className="relative min-h-screen overflow-x-clip bg-[#141416] text-[#FFFFFF]"
+      className="relative min-h-screen overflow-x-clip bg-[#F0F7FA] text-[#1A2530]"
     >
       {/* Continuous subtle ambient atmospheric motion behind all routes */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 overflow-hidden"
       >
-        <div className="ambient-layer-green absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(183,131,139,0.07),transparent_68%)] will-change-transform" />
-        <div className="ambient-layer-mauve absolute -bottom-36 -left-32 h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(183,131,139,0.09),transparent_70%)] will-change-transform" />
+        <div className="ambient-layer-green absolute -right-32 -top-32 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(196,228,236,0.55),transparent_68%)] will-change-transform" />
+        <div className="ambient-layer-mauve absolute -bottom-36 -left-32 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(130,192,204,0.28),transparent_70%)] will-change-transform" />
       </div>
 
       <CustomCursor />

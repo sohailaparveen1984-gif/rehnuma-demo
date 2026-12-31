@@ -171,20 +171,20 @@ export function ContactPage({
   return (
     <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
       <ScrollReveal direction="up">
-        <p className="text-sm font-medium text-[#B7838B]">Reach the hospital</p>
-        <h1 className="mt-3 font-display text-4xl font-medium leading-tight tracking-tight text-[#FFFFFF] sm:text-5xl">
+        <p className="text-sm font-medium text-[#489FB5]">Reach the hospital</p>
+        <h1 className="mt-3 font-display text-4xl font-medium leading-tight tracking-tight text-[#1A2530] sm:text-5xl">
           <LiquidText
             text="Complaints & Contact"
-            color="#FFFFFF"
-            highlight="#F5E6E8"
-            accentColor="#B7838B"
-            lastWordTint="#B7838B"
+            color="#1A2530"
+            highlight="#C4E4EC"
+            accentColor="#489FB5"
+            lastWordTint="#358399"
             viscosity={0.5}
             priority
             textClassName="font-display font-medium tracking-tight"
           />
         </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#B0B2B4]">
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#5A6B7C]">
           Contact reception for directions, billing estimates, general questions, or formal patient feedback and complaints — saved live in our database and ready to send on WhatsApp.
         </p>
       </ScrollReveal>
@@ -192,23 +192,23 @@ export function ContactPage({
       <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
         <ScrollReveal direction="left" className="lg:col-span-5">
           <div className="space-y-6">
-            <div className="border border-[rgba(20,20,22,0.2)] bg-[#B0B2B4] p-7 text-[#141416]">
+            <div className="rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] p-7 text-[#1A2530] ">
               <div className="flex items-start gap-3">
-                <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#141416]" />
+                <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#489FB5]" />
                 <div>
-                  <h2 className="font-display text-xl font-medium text-[#141416]">
+                  <h2 className="font-display text-xl font-medium text-[#1A2530]">
                     <LiquidText
                       text="Campus address"
-                      color="#141416"
-                      highlight="#FFFFFF"
-                      accentColor="#B7838B"
+                      color="#1A2530"
+                      highlight="#C4E4EC"
+                      accentColor="#489FB5"
                       viscosity={0.56}
                       trailLength={5}
                       compact
                       textClassName="font-display font-medium"
                     />
                   </h2>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#141416]/85">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#5A6B7C]">
                     {HOSPITAL_INFO.address}
                   </p>
                 </div>
@@ -218,47 +218,47 @@ export function ContactPage({
                 href={isSafeUrl(HOSPITAL_INFO.mapsUrl) ? HOSPITAL_INFO.mapsUrl : '#contact'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-[#141416] bg-[#141416] px-5 py-2.5 text-sm font-medium text-[#FFFFFF] transition-colors hover:border-[#B7838B] hover:text-[#B7838B]"
+                className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#E1EFF4] bg-[#FFFFFF] px-5 py-2.5 text-sm font-medium text-[#1A2530] shadow-[0_2px_8px_rgba(26,37,48,0.04)] transition-colors hover:border-[#82C0CC] hover:bg-[#E8F4F8] hover:text-[#358399]"
               >
                 Get directions on Google Maps
                 <ExternalLink className="h-4 w-4" />
               </a>
             </div>
 
-            <div className="border border-[rgba(255,255,255,0.3)] bg-[#1b1b1e] p-7">
-              <h2 className="font-display text-xl font-medium text-[#FFFFFF]">
+            <div className="rounded-2xl border border-[#E1EFF4] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(26,37,48,0.06)] p-7 ">
+              <h2 className="font-display text-xl font-medium text-[#1A2530]">
                 <LiquidText
                   text="Hours and phone desk"
-                  color="#FFFFFF"
-                  highlight="#F5E6E8"
-                  accentColor="#B7838B"
+                  color="#1A2530"
+                  highlight="#C4E4EC"
+                  accentColor="#489FB5"
                   viscosity={0.55}
                   trailLength={5}
                   compact
                   textClassName="font-display font-medium"
                 />
               </h2>
-              <p className="mt-2 text-sm text-[#B7838B]">{HOSPITAL_INFO.hours}</p>
+              <p className="mt-2 text-sm text-[#489FB5]">{HOSPITAL_INFO.hours}</p>
 
               <div className="mt-5 space-y-3">
                 {HOSPITAL_INFO.phones.map((phone) => (
                   <a
                     key={phone.display}
                     href={phone.href}
-                    className="flex items-center justify-between border border-[rgba(255,255,255,0.3)] bg-[#141416] px-4 py-3 text-sm tabular-nums text-[#FFFFFF] transition-colors hover:border-[#B7838B] hover:text-[#B7838B]"
+                    className="flex items-center justify-between rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-4 py-3 text-sm tabular-nums text-[#1A2530] transition-colors hover:border-[#489FB5] hover:text-[#358399]"
                   >
                     <span>{phone.display}</span>
-                    <Phone className="h-4 w-4 text-[#B7838B]" />
+                    <Phone className="h-4 w-4 text-[#489FB5]" />
                   </a>
                 ))}
                 <a
                   href={`https://wa.me/${hospitalWhatsApp}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between border border-[#B7838B]/60 bg-[#141416] px-4 py-3 text-sm font-medium text-[#FFFFFF] transition-colors hover:border-[#B7838B] hover:text-[#B7838B]"
+                  className="flex items-center justify-between rounded-xl border border-[#82C0CC] bg-[#E8F4F8] px-4 py-3 text-sm font-medium text-[#1A2530] transition-colors hover:border-[#489FB5] hover:text-[#358399]"
                 >
                   <span>WhatsApp Reception Desk</span>
-                  <MessageCircle className="h-4 w-4 text-[#B7838B]" />
+                  <MessageCircle className="h-4 w-4 text-[#489FB5]" />
                 </a>
               </div>
             </div>
@@ -266,17 +266,17 @@ export function ContactPage({
         </ScrollReveal>
 
         <ScrollReveal direction="right" className="lg:col-span-7">
-          <div className="border border-[rgba(255,255,255,0.3)] bg-[#1b1b1e] p-7 sm:p-9">
+          <div className="rounded-2xl border border-[#E1EFF4] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(26,37,48,0.06)] p-7 sm:p-9">
             {submitted ? (
               <div className="py-4" role="status" aria-live="polite">
-                <div className="flex items-center gap-3 text-[#B7838B]">
+                <div className="flex items-center gap-3 text-[#489FB5]">
                   <CheckCircle2 className="h-6 w-6 shrink-0" />
-                  <h2 className="font-display text-2xl font-medium text-[#FFFFFF]">
+                  <h2 className="font-display text-2xl font-medium text-[#1A2530]">
                     <LiquidText
                       text="Message received live"
-                      color="#FFFFFF"
-                      highlight="#F5E6E8"
-                      accentColor="#B7838B"
+                      color="#1A2530"
+                      highlight="#C4E4EC"
+                      accentColor="#489FB5"
                       viscosity={0.55}
                       trailLength={5}
                       compact
@@ -284,15 +284,15 @@ export function ContactPage({
                     />
                   </h2>
                 </div>
-                <p className="mt-4 text-sm leading-relaxed text-[#B0B2B4]">
-                  Thank you, <span className="text-[#FFFFFF]">{submitted.name}</span>. Your {submitted.subject.toLowerCase()} (reference <span className="tabular-nums text-[#B7838B]">{submitted.id}</span>) has been recorded in the database and delivered to the Admin Desk in real time.
+                <p className="mt-4 text-sm leading-relaxed text-[#5A6B7C]">
+                  Thank you, <span className="text-[#1A2530]">{submitted.name}</span>. Your {submitted.subject.toLowerCase()} (reference <span className="tabular-nums text-[#489FB5]">{submitted.id}</span>) has been recorded in the database and delivered to the Admin Desk in real time.
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3">
                   <a
                     href={isSafeUrl(submittedWaUrl) ? submittedWaUrl : '#contact'}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-2 border border-[#B7838B] bg-[#B7838B] px-5 py-2.5 text-sm font-semibold text-[#141416] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#C998A0]"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#489FB5] bg-[#489FB5] px-5 py-2.5 text-sm font-bold text-[#FFFFFF] shadow-[0_4px_14px_rgba(72,159,181,0.25)] transition-colors hover:border-[#358399] hover:bg-[#358399]"
                   >
                     <MessageCircle className="h-4 w-4" />
                     Send on WhatsApp
@@ -300,7 +300,7 @@ export function ContactPage({
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="inline-flex min-h-[44px] items-center border border-[rgba(255,255,255,0.3)] px-5 py-2.5 text-sm font-medium text-[#FFFFFF] transition-colors hover:border-[#B7838B] hover:text-[#B7838B]"
+                    className="inline-flex min-h-[44px] items-center rounded-full border border-[#E1EFF4] bg-[#FFFFFF] px-5 py-2.5 text-sm font-medium text-[#1A2530] shadow-[0_2px_8px_rgba(26,37,48,0.04)] transition-colors hover:border-[#82C0CC] hover:bg-[#E8F4F8] hover:text-[#358399]"
                   >
                     Send another message
                   </button>
@@ -308,12 +308,12 @@ export function ContactPage({
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-6">
-                <h2 className="font-display text-2xl font-medium text-[#FFFFFF]">
+                <h2 className="font-display text-2xl font-medium text-[#1A2530]">
                   <LiquidText
                     text="Submit an enquiry or complaint"
-                    color="#FFFFFF"
-                    highlight="#F5E6E8"
-                    accentColor="#B7838B"
+                    color="#1A2530"
+                    highlight="#C4E4EC"
+                    accentColor="#489FB5"
                     viscosity={0.55}
                     trailLength={5}
                     compact
@@ -325,7 +325,7 @@ export function ContactPage({
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block text-sm font-medium text-[#FFFFFF]"
+                      className="block text-sm font-medium text-[#1A2530]"
                     >
                       Your name
                     </label>
@@ -336,17 +336,17 @@ export function ContactPage({
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       placeholder="Full name"
                       aria-invalid={Boolean(errors.name)}
-                      className="mt-2 h-11 w-full border border-[rgba(255,255,255,0.3)] bg-[#141416] px-3.5 text-sm text-[#FFFFFF] placeholder:text-[#B0B2B4]/60 focus:border-[#B7838B] focus:outline-none"
+                      className="mt-2 h-11 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3.5 text-sm text-[#1A2530] placeholder:text-[#5A6B7C]/65 focus:border-[#489FB5] focus:outline-none"
                     />
                     {errors.name ? (
-                      <p className="mt-1.5 text-xs text-[#B7838B]">{errors.name}</p>
+                      <p className="mt-1.5 text-xs text-[#B45309]">{errors.name}</p>
                     ) : null}
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-phone"
-                      className="block text-sm font-medium text-[#FFFFFF]"
+                      className="block text-sm font-medium text-[#1A2530]"
                     >
                       Phone / WhatsApp number
                     </label>
@@ -357,10 +357,10 @@ export function ContactPage({
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
                       placeholder="+91 98XXX XXXXX"
                       aria-invalid={Boolean(errors.phone)}
-                      className="mt-2 h-11 w-full border border-[rgba(255,255,255,0.3)] bg-[#141416] px-3.5 text-sm tabular-nums text-[#FFFFFF] placeholder:text-[#B0B2B4]/60 focus:border-[#B7838B] focus:outline-none"
+                      className="mt-2 h-11 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3.5 text-sm tabular-nums text-[#1A2530] placeholder:text-[#5A6B7C]/65 focus:border-[#489FB5] focus:outline-none"
                     />
                     {errors.phone ? (
-                      <p className="mt-1.5 text-xs text-[#B7838B]">{errors.phone}</p>
+                      <p className="mt-1.5 text-xs text-[#B45309]">{errors.phone}</p>
                     ) : null}
                   </div>
                 </div>
@@ -368,7 +368,7 @@ export function ContactPage({
                 <div>
                   <label
                     htmlFor="contact-subject"
-                    className="block text-sm font-medium text-[#FFFFFF]"
+                    className="block text-sm font-medium text-[#1A2530]"
                   >
                     Category
                   </label>
@@ -381,10 +381,10 @@ export function ContactPage({
                         subject: e.target.value as ContactMessageRecord['subject'],
                       })
                     }
-                    className="mt-2 h-11 w-full border border-[rgba(255,255,255,0.3)] bg-[#141416] px-3.5 text-sm text-[#FFFFFF] focus:border-[#B7838B] focus:outline-none"
+                    className="mt-2 h-11 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3.5 text-sm text-[#1A2530] focus:border-[#489FB5] focus:outline-none"
                   >
                     {SUBJECT_OPTIONS.map((opt) => (
-                      <option key={opt} value={opt}>
+                      <option key={opt} value={opt} className="bg-[#FFFFFF] text-[#1A2530]">
                         {opt}
                       </option>
                     ))}
@@ -394,7 +394,7 @@ export function ContactPage({
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block text-sm font-medium text-[#FFFFFF]"
+                    className="block text-sm font-medium text-[#1A2530]"
                   >
                     Message
                   </label>
@@ -405,17 +405,17 @@ export function ContactPage({
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     placeholder="Share your question, estimate request, feedback, or concern in detail"
                     aria-invalid={Boolean(errors.message)}
-                    className="mt-2 w-full border border-[rgba(255,255,255,0.3)] bg-[#141416] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder:text-[#B0B2B4]/60 focus:border-[#B7838B] focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3.5 py-2.5 text-sm text-[#1A2530] placeholder:text-[#5A6B7C]/65 focus:border-[#489FB5] focus:outline-none"
                   />
                   {errors.message ? (
-                    <p className="mt-1.5 text-xs text-[#B7838B]">{errors.message}</p>
+                    <p className="mt-1.5 text-xs text-[#B45309]">{errors.message}</p>
                   ) : null}
                 </div>
 
                 <PrivacyNotice compact />
 
                 {submitError ? (
-                  <p role="alert" className="text-xs text-[#D9A7AF]">
+                  <p role="alert" className="text-xs text-[#DC2626]">
                     {submitError}
                   </p>
                 ) : null}
@@ -424,7 +424,7 @@ export function ContactPage({
                   <button
                     type="submit"
                     disabled={submitting !== null}
-                    className="inline-flex min-h-[46px] items-center justify-center border border-[#B7838B] bg-[#B7838B] px-6 py-3 text-sm font-semibold text-[#141416] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#C998A0] disabled:opacity-60"
+                    className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#489FB5] bg-[#489FB5] px-6 py-3 text-sm font-bold text-[#FFFFFF] shadow-[0_4px_14px_rgba(72,159,181,0.25)] transition-colors hover:border-[#358399] hover:bg-[#358399] disabled:opacity-60"
                   >
                     {submitting === 'website' ? 'Sending...' : 'Save to Website Database'}
                   </button>
@@ -432,13 +432,13 @@ export function ContactPage({
                     type="button"
                     disabled={submitting !== null}
                     onClick={() => void submitMessage('whatsapp')}
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 border border-[rgba(255,255,255,0.35)] bg-[#141416] px-6 py-3 text-sm font-medium text-[#FFFFFF] transition-colors hover:border-[#B7838B] hover:text-[#B7838B] disabled:opacity-60"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#E1EFF4] bg-[#FFFFFF] px-6 py-3 text-sm font-medium text-[#1A2530] shadow-[0_2px_8px_rgba(26,37,48,0.04)] transition-colors hover:border-[#82C0CC] hover:bg-[#E8F4F8] hover:text-[#358399] disabled:opacity-60"
                   >
-                    <MessageCircle className="h-4 w-4 text-[#B7838B]" />
+                    <MessageCircle className="h-4 w-4 text-[#489FB5]" />
                     {submitting === 'whatsapp' ? 'Sending...' : 'Save & Send on WhatsApp'}
                   </button>
                 </div>
-                <p className="text-xs text-[#B0B2B4]">
+                <p className="text-xs text-[#5A6B7C]">
                   Validated enquiry — call directly for urgent matters.
                 </p>
               </form>

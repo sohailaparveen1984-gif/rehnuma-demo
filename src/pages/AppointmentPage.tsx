@@ -286,40 +286,40 @@ export function AppointmentPage({
       <div
         role="status"
         aria-live="polite"
-        className={`mt-5 border p-4 ${
+        className={`mt-5 border p-4 backdrop-blur-sm ${
           accepted
-            ? 'border-[#B7838B] bg-[#221d1f]'
+            ? 'rounded-2xl border-[#82C0CC] bg-[#E8F4F8]'
             : rejected
-              ? 'border-[#D9A7AF] bg-[#261b1d]'
-              : 'border-[rgba(255,255,255,0.28)] bg-[#141416]'
+              ? 'rounded-2xl border-[#FECACA] bg-[#FEF2F2]'
+              : 'border-[#E1EFF4] bg-[#F0F7FA]'
         }`}
       >
         <div className="flex items-start gap-3">
           {accepted ? (
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#B7838B]" />
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#489FB5]" />
           ) : rejected ? (
-            <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#D9A7AF]" />
+            <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#DC2626]" />
           ) : (
-            <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#B0B2B4]" />
+            <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#5A6B7C]" />
           )}
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-[#FFFFFF]">
+            <p className="text-sm font-semibold text-[#1A2530]">
               {accepted
                 ? 'Notification: Registration Accepted'
                 : rejected
                   ? 'Notification: Registration Rejected'
                   : 'Notification: Awaiting Hospital Decision'}
             </p>
-            <p className="mt-1 text-xs leading-relaxed text-[#D0D2D5]">
+            <p className="mt-1 text-xs leading-relaxed text-[#5A6B7C]">
               {status.decisionMessage}
             </p>
             {status.decisionNote ? (
-              <p className="mt-2 border-l-2 border-[#B7838B] pl-2.5 text-xs text-[#F5E6E8]">
+              <p className="mt-2 border-l-2 border-[#489FB5] pl-2.5 text-xs text-[#1A2530]">
                 Hospital note: {sanitizePlainText(status.decisionNote, 300)}
               </p>
             ) : null}
-            <p className="mt-2 flex items-center gap-1.5 text-[11px] text-[#B0B2B4]">
-              <Bell className="h-3 w-3 text-[#B7838B]" />
+            <p className="mt-2 flex items-center gap-1.5 text-[11px] text-[#5A6B7C]">
+              <Bell className="h-3 w-3 text-[#489FB5]" />
               <span>
                 {accepted || rejected
                   ? `Decision received for ${status.id}`
@@ -335,37 +335,37 @@ export function AppointmentPage({
   return (
     <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
       <ScrollReveal direction="up">
-        <p className="text-sm font-medium text-[#B7838B]">Patient registration desk</p>
-        <h1 className="mt-3 font-display text-4xl font-medium leading-tight tracking-tight text-[#FFFFFF] sm:text-5xl">
+        <p className="text-sm font-medium text-[#489FB5]">Patient registration desk</p>
+        <h1 className="mt-3 font-display text-4xl font-medium leading-tight tracking-tight text-[#1A2530] sm:text-5xl">
           <LiquidText
             text="Book Appointment"
-            color="#FFFFFF"
-            highlight="#F5E6E8"
-            accentColor="#B7838B"
-            lastWordTint="#B7838B"
+            color="#1A2530"
+            highlight="#C4E4EC"
+            accentColor="#489FB5"
+            lastWordTint="#358399"
             viscosity={0.5}
             priority
             textClassName="font-display font-medium tracking-tight"
           />
         </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#B0B2B4]">
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#5A6B7C]">
           Fill in your details and confirm your registration. Our hospital receives an instant alert to accept or reject your request, and you will see your live decision notification right here.
         </p>
       </ScrollReveal>
 
       <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
         <ScrollReveal direction="left" className="lg:col-span-7">
-          <div className="border border-[rgba(255,255,255,0.3)] bg-[#1b1b1e] p-7 sm:p-9">
+          <div className="rounded-2xl border border-[#E1EFF4] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(26,37,48,0.06)] p-7 sm:p-9">
             {submitted ? (
               <div className="py-2" role="status" aria-live="polite">
-                <div className="flex items-center gap-3 text-[#B7838B]">
+                <div className="flex items-center gap-3 text-[#489FB5]">
                   <CheckCircle2 className="h-6 w-6 shrink-0" />
-                  <h2 className="font-display text-2xl font-medium text-[#FFFFFF]">
+                  <h2 className="font-display text-2xl font-medium text-[#1A2530]">
                     <LiquidText
                       text="Your registration is successful"
-                      color="#FFFFFF"
-                      highlight="#F5E6E8"
-                      accentColor="#B7838B"
+                      color="#1A2530"
+                      highlight="#C4E4EC"
+                      accentColor="#489FB5"
                       viscosity={0.55}
                       trailLength={5}
                       compact
@@ -373,38 +373,38 @@ export function AppointmentPage({
                     />
                   </h2>
                 </div>
-                <p className="mt-4 text-sm leading-relaxed text-[#B0B2B4]">
-                  Thank you, <span className="text-[#FFFFFF]">{submitted.name}</span>. Your registration has been saved and the hospital owner has been notified. Save your reference ID below to track when your registration is accepted or rejected.
+                <p className="mt-4 text-sm leading-relaxed text-[#5A6B7C]">
+                  Thank you, <span className="text-[#1A2530]">{submitted.name}</span>. Your registration has been saved and the hospital owner has been notified. Save your reference ID below to track when your registration is accepted or rejected.
                 </p>
 
-                <dl className="mt-6 grid grid-cols-1 gap-4 border-y border-[rgba(255,255,255,0.2)] py-5 text-sm sm:grid-cols-2">
+                <dl className="mt-6 grid grid-cols-1 gap-4 border-y border-[#E1EFF4] py-5 text-sm sm:grid-cols-2">
                   <div>
-                    <dt className="text-xs text-[#B0B2B4]">Reference number</dt>
-                    <dd className="mt-1 font-medium tabular-nums text-[#B7838B]">
+                    <dt className="text-xs text-[#5A6B7C]">Reference number</dt>
+                    <dd className="mt-1 font-medium tabular-nums text-[#489FB5]">
                       {submitted.id}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#B0B2B4]">Current status</dt>
+                    <dt className="text-xs text-[#5A6B7C]">Current status</dt>
                     <dd
                       className={`mt-1 font-semibold ${
                         isAccepted
-                          ? 'text-[#B7838B]'
+                          ? 'text-[#489FB5]'
                           : isRejected
-                            ? 'text-[#D9A7AF]'
-                            : 'text-[#FFFFFF]'
+                            ? 'text-[#DC2626]'
+                            : 'text-[#B45309]'
                       }`}
                     >
                       {isAccepted ? 'Accepted' : isRejected ? 'Rejected' : 'Pending Review'}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#B0B2B4]">Department</dt>
-                    <dd className="mt-1 text-[#FFFFFF]">{submitted.department}</dd>
+                    <dt className="text-xs text-[#5A6B7C]">Department</dt>
+                    <dd className="mt-1 text-[#1A2530]">{submitted.department}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#B0B2B4]">Preferred date</dt>
-                    <dd className="mt-1 tabular-nums text-[#FFFFFF]">
+                    <dt className="text-xs text-[#5A6B7C]">Preferred date</dt>
+                    <dd className="mt-1 tabular-nums text-[#1A2530]">
                       {submitted.preferredDate}
                     </dd>
                   </div>
@@ -418,7 +418,7 @@ export function AppointmentPage({
                       href={ownerWhatsAppUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 border border-[#B7838B] bg-[#B7838B] px-5 py-2.5 text-sm font-semibold text-[#141416] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#C998A0]"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#489FB5] bg-[#489FB5] px-5 py-2.5 text-sm font-bold text-[#FFFFFF] shadow-[0_4px_14px_rgba(72,159,181,0.25)] transition-colors hover:border-[#358399] hover:bg-[#358399]"
                     >
                       <MessageCircle className="h-4 w-4" />
                       Send Notification to Hospital WhatsApp
@@ -427,12 +427,12 @@ export function AppointmentPage({
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="inline-flex min-h-[44px] items-center border border-[rgba(255,255,255,0.3)] px-5 py-2.5 text-sm font-medium text-[#FFFFFF] transition-colors hover:border-[#B7838B] hover:text-[#B7838B]"
+                    className="inline-flex min-h-[44px] items-center rounded-full border border-[#E1EFF4] bg-[#FFFFFF] px-5 py-2.5 text-sm font-medium text-[#1A2530] shadow-[0_2px_8px_rgba(26,37,48,0.04)] transition-colors hover:border-[#82C0CC] hover:bg-[#E8F4F8] hover:text-[#358399]"
                   >
                     Register another visit
                   </button>
                 </div>
-                <p className="mt-3 text-xs text-[#B0B2B4]">
+                <p className="mt-3 text-xs text-[#5A6B7C]">
                   The hospital WhatsApp alert includes direct Accept and Reject links for the owner. Whichever action is chosen there or inside the Admin Desk updates your live notification automatically.
                 </p>
               </div>
@@ -442,7 +442,7 @@ export function AppointmentPage({
                   <div>
                     <label
                       htmlFor="appt-name"
-                      className="block text-sm font-medium text-[#FFFFFF]"
+                      className="block text-sm font-medium text-[#1A2530]"
                     >
                       Patient full name
                     </label>
@@ -453,17 +453,17 @@ export function AppointmentPage({
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       placeholder="Enter full name"
                       aria-invalid={Boolean(errors.name)}
-                      className="mt-2 h-11 w-full border border-[rgba(255,255,255,0.3)] bg-[#141416] px-3.5 text-sm text-[#FFFFFF] placeholder:text-[#B0B2B4]/60 focus:border-[#B7838B] focus:outline-none"
+                      className="mt-2 h-11 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3.5 text-sm text-[#1A2530] placeholder:text-[#5A6B7C]/65 focus:border-[#489FB5] focus:outline-none"
                     />
                     {errors.name ? (
-                      <p className="mt-1.5 text-xs text-[#B7838B]">{errors.name}</p>
+                      <p className="mt-1.5 text-xs text-[#B45309]">{errors.name}</p>
                     ) : null}
                   </div>
 
                   <div>
                     <label
                       htmlFor="appt-phone"
-                      className="block text-sm font-medium text-[#FFFFFF]"
+                      className="block text-sm font-medium text-[#1A2530]"
                     >
                       Mobile / WhatsApp number
                     </label>
@@ -474,10 +474,10 @@ export function AppointmentPage({
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
                       placeholder="+91 98XXX XXXXX"
                       aria-invalid={Boolean(errors.phone)}
-                      className="mt-2 h-11 w-full border border-[rgba(255,255,255,0.3)] bg-[#141416] px-3.5 text-sm tabular-nums text-[#FFFFFF] placeholder:text-[#B0B2B4]/60 focus:border-[#B7838B] focus:outline-none"
+                      className="mt-2 h-11 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3.5 text-sm tabular-nums text-[#1A2530] placeholder:text-[#5A6B7C]/65 focus:border-[#489FB5] focus:outline-none"
                     />
                     {errors.phone ? (
-                      <p className="mt-1.5 text-xs text-[#B7838B]">{errors.phone}</p>
+                      <p className="mt-1.5 text-xs text-[#B45309]">{errors.phone}</p>
                     ) : null}
                   </div>
                 </div>
@@ -486,7 +486,7 @@ export function AppointmentPage({
                   <div>
                     <label
                       htmlFor="appt-dept"
-                      className="block text-sm font-medium text-[#FFFFFF]"
+                      className="block text-sm font-medium text-[#1A2530]"
                     >
                       Department
                     </label>
@@ -495,23 +495,23 @@ export function AppointmentPage({
                       value={form.department}
                       onChange={(e) => setForm({ ...form, department: e.target.value })}
                       aria-invalid={Boolean(errors.department)}
-                      className="mt-2 h-11 w-full border border-[rgba(255,255,255,0.3)] bg-[#141416] px-3.5 text-sm text-[#FFFFFF] focus:border-[#B7838B] focus:outline-none"
+                      className="mt-2 h-11 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3.5 text-sm text-[#1A2530] focus:border-[#489FB5] focus:outline-none"
                     >
                       {DEPARTMENTS.map((dept) => (
-                        <option key={dept.id} value={dept.name}>
+                        <option key={dept.id} value={dept.name} className="bg-[#FFFFFF] text-[#1A2530]">
                           {dept.name}
                         </option>
                       ))}
                     </select>
                     {errors.department ? (
-                      <p className="mt-1.5 text-xs text-[#B7838B]">{errors.department}</p>
+                      <p className="mt-1.5 text-xs text-[#B45309]">{errors.department}</p>
                     ) : null}
                   </div>
 
                   <div>
                     <label
                       htmlFor="appt-date"
-                      className="block text-sm font-medium text-[#FFFFFF]"
+                      className="block text-sm font-medium text-[#1A2530]"
                     >
                       Preferred date
                     </label>
@@ -524,10 +524,10 @@ export function AppointmentPage({
                         setForm({ ...form, preferredDate: e.target.value })
                       }
                       aria-invalid={Boolean(errors.preferredDate)}
-                      className="mt-2 h-11 w-full border border-[rgba(255,255,255,0.3)] bg-[#141416] px-3.5 text-sm tabular-nums text-[#FFFFFF] focus:border-[#B7838B] focus:outline-none"
+                      className="mt-2 h-11 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3.5 text-sm tabular-nums text-[#1A2530] focus:border-[#489FB5] focus:outline-none"
                     />
                     {errors.preferredDate ? (
-                      <p className="mt-1.5 text-xs text-[#B7838B]">{errors.preferredDate}</p>
+                      <p className="mt-1.5 text-xs text-[#B45309]">{errors.preferredDate}</p>
                     ) : null}
                   </div>
                 </div>
@@ -535,7 +535,7 @@ export function AppointmentPage({
                 <div>
                   <label
                     htmlFor="appt-notes"
-                    className="block text-sm font-medium text-[#FFFFFF]"
+                    className="block text-sm font-medium text-[#1A2530]"
                   >
                     Notes or symptoms (optional)
                   </label>
@@ -545,14 +545,14 @@ export function AppointmentPage({
                     value={form.notes}
                     onChange={(e) => setForm({ ...form, notes: e.target.value })}
                     placeholder="Preferred doctor, morning or evening preference, or brief reason for visit"
-                    className="mt-2 w-full border border-[rgba(255,255,255,0.3)] bg-[#141416] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder:text-[#B0B2B4]/60 focus:border-[#B7838B] focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] px-3.5 py-2.5 text-sm text-[#1A2530] placeholder:text-[#5A6B7C]/65 focus:border-[#489FB5] focus:outline-none"
                   />
                 </div>
 
                 <PrivacyNotice compact />
 
                 {submitError ? (
-                  <p role="alert" className="text-xs text-[#D9A7AF]">
+                  <p role="alert" className="text-xs text-[#DC2626]">
                     {submitError}
                   </p>
                 ) : null}
@@ -561,12 +561,12 @@ export function AppointmentPage({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex min-h-[48px] w-full items-center justify-center border border-[#B7838B] bg-[#B7838B] px-7 py-3 text-sm font-semibold text-[#141416] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#C998A0] disabled:opacity-60 sm:w-auto"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-[#489FB5] bg-[#489FB5] px-7 py-3 text-sm font-bold text-[#FFFFFF] shadow-[0_4px_14px_rgba(72,159,181,0.25)] transition-colors hover:border-[#358399] hover:bg-[#358399] disabled:opacity-60 sm:w-auto"
                   >
                     {submitting ? 'Confirming registration...' : 'Confirm Registration'}
                   </button>
                 </div>
-                <p className="text-xs text-[#B0B2B4]">
+                <p className="text-xs text-[#5A6B7C]">
                   No online payment required. After confirming, the hospital is notified immediately and you will receive an Accept or Reject notification.
                 </p>
               </form>
@@ -577,91 +577,91 @@ export function AppointmentPage({
         <ScrollReveal direction="right" className="lg:col-span-5">
           <div className="space-y-6">
             {/* Live Registration Status Lookup */}
-            <div className="border border-[rgba(255,255,255,0.3)] bg-[#1b1b1e] p-7">
-              <div className="flex items-center gap-2 text-[#B7838B]">
+            <div className="rounded-2xl border border-[#E1EFF4] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(26,37,48,0.06)] p-7 ">
+              <div className="flex items-center gap-2 text-[#489FB5]">
                 <Bell className="h-4 w-4" />
-                <h2 className="text-sm font-semibold text-[#FFFFFF]">
+                <h2 className="text-sm font-semibold text-[#1A2530]">
                   Check registration notification
                 </h2>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-[#B0B2B4]">
+              <p className="mt-2 text-xs leading-relaxed text-[#5A6B7C]">
                 Already registered? Enter your reference ID (e.g. RCH-123456) to check if the hospital accepted or rejected your request.
               </p>
               <form onSubmit={handleTrackLookup} className="mt-4 flex gap-2">
                 <div className="relative flex-1">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#B0B2B4]" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5A6B7C]" />
                   <input
                     type="text"
                     value={trackRefInput}
                     onChange={(e) => setTrackRefInput(e.target.value)}
                     placeholder="RCH-123456"
                     aria-label="Registration reference number"
-                    className="h-10 w-full border border-[rgba(255,255,255,0.28)] bg-[#141416] pl-8 pr-3 text-xs uppercase tabular-nums text-[#FFFFFF] placeholder:text-[#B0B2B4]/55 focus:border-[#B7838B] focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] pl-8 pr-3 text-xs uppercase tabular-nums text-[#1A2530] placeholder:text-[#5A6B7C]/65 focus:border-[#489FB5] focus:outline-none"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={trackLoading}
-                  className="inline-flex h-10 items-center border border-[#B7838B] bg-[#B7838B] px-4 text-xs font-semibold text-[#141416] hover:bg-[#C998A0] disabled:opacity-60"
+                  className="inline-flex h-10 items-center rounded-full border border-[#489FB5] bg-[#489FB5] px-4 text-xs font-semibold text-[#FFFFFF] shadow-[0_4px_14px_rgba(72,159,181,0.25)] transition-colors hover:border-[#358399] hover:bg-[#358399] disabled:opacity-60"
                 >
                   {trackLoading ? 'Checking...' : 'Check'}
                 </button>
               </form>
               {trackError ? (
-                <p role="alert" className="mt-2 text-xs text-[#D9A7AF]">
+                <p role="alert" className="mt-2 text-xs text-[#DC2626]">
                   {trackError}
                 </p>
               ) : null}
               {trackedResult ? statusNotificationBanner(trackedResult) : null}
             </div>
 
-            <div className="border border-[rgba(20,20,22,0.2)] bg-[#B0B2B4] p-7 text-[#141416]">
-              <h2 className="font-display text-2xl font-medium text-[#141416]">
+            <div className="rounded-xl border border-[#E1EFF4] bg-[#F0F7FA] p-7 text-[#1A2530] ">
+              <h2 className="font-display text-2xl font-medium text-[#1A2530]">
                 <LiquidText
                   text="Direct 24x7 phone desk"
-                  color="#141416"
-                  highlight="#FFFFFF"
-                  accentColor="#B7838B"
+                  color="#1A2530"
+                  highlight="#C4E4EC"
+                  accentColor="#489FB5"
                   viscosity={0.56}
                   trailLength={5}
                   compact
                   textClassName="font-display font-medium"
                 />
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#141416]/85">
+              <p className="mt-3 text-sm leading-relaxed text-[#5A6B7C]">
                 {HOSPITAL_INFO.hours}. Call either hospital line directly for emergency arrival notice, doctor availability, or treatment estimates.
               </p>
 
-              <div className="mt-6 space-y-3 border-t border-[rgba(20,20,22,0.2)] pt-5">
+              <div className="mt-6 space-y-3 border-t border-[#E1EFF4] pt-5">
                 {HOSPITAL_INFO.phones.map((phone) => (
                   <a
                     key={phone.display}
                     href={phone.href}
-                    className="flex items-center justify-between border border-[#141416] bg-[#141416] px-4 py-3.5 text-sm font-medium tabular-nums text-[#FFFFFF] transition-colors hover:border-[#B7838B] hover:text-[#B7838B]"
+                    className="flex items-center justify-between rounded-xl border border-[#E1EFF4] bg-[#FFFFFF] px-4 py-3.5 text-sm font-medium tabular-nums text-[#1A2530] transition-colors hover:border-[#489FB5] hover:text-[#358399]"
                   >
                     <span>{phone.display}</span>
-                    <Phone className="h-4 w-4 text-[#B7838B]" />
+                    <Phone className="h-4 w-4 text-[#489FB5]" />
                   </a>
                 ))}
                 <a
                   href={`https://wa.me/${hospitalWhatsApp}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between border border-[#141416] bg-[#FFFFFF] px-4 py-3.5 text-sm font-semibold text-[#141416] transition-colors hover:bg-[#141416] hover:text-[#FFFFFF]"
+                  className="flex items-center justify-between border rounded-full border-[#E1EFF4] bg-[#FFFFFF] px-4 py-3.5 text-sm font-semibold text-[#1A2530] transition-colors hover:border-[#489FB5] hover:bg-[#E8F4F8] hover:text-[#358399]"
                 >
                   <span>Chat on WhatsApp Desk</span>
-                  <MessageCircle className="h-4 w-4 text-[#B7838B]" />
+                  <MessageCircle className="h-4 w-4 text-[#489FB5]" />
                 </a>
               </div>
             </div>
 
-            <div className="border border-[rgba(255,255,255,0.3)] bg-[#1b1b1e] p-7">
-              <h3 className="text-sm font-semibold text-[#FFFFFF]">
+            <div className="rounded-2xl border border-[#E1EFF4] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(26,37,48,0.06)] p-7 ">
+              <h3 className="text-sm font-semibold text-[#1A2530]">
                 <LiquidText
                   text="Hospital address"
-                  color="#FFFFFF"
-                  highlight="#F5E6E8"
-                  accentColor="#B7838B"
+                  color="#1A2530"
+                  highlight="#C4E4EC"
+                  accentColor="#489FB5"
                   blobRadius={2.4}
                   trailLength={4}
                   compact
@@ -670,14 +670,14 @@ export function AppointmentPage({
                   textClassName="text-sm font-semibold"
                 />
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#B0B2B4]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#5A6B7C]">
                 {HOSPITAL_INFO.address}
               </p>
               <a
                 href={isSafeUrl(HOSPITAL_INFO.mapsUrl) ? HOSPITAL_INFO.mapsUrl : '#contact'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-block border-b border-[rgba(255,255,255,0.3)] pb-0.5 text-sm text-[#FFFFFF] transition-colors hover:border-[#B7838B] hover:text-[#B7838B]"
+                className="mt-5 inline-block border-b border-[#82C0CC] pb-0.5 text-sm text-[#489FB5] transition-colors hover:border-[#358399] hover:text-[#358399]"
               >
                 Open in Google Maps
               </a>

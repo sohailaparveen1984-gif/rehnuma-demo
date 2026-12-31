@@ -203,17 +203,17 @@ function renderDecisionHtml(params: {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${safeTitle} — Rehnuma Cosmos Hospital</title>
   <style>
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #141416; color: #ffffff; display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; }
-    .card { width: 100%; max-width: 480px; background: #1b1b1e; border: 1px solid rgba(255,255,255,0.28); border-top: 3px solid ${escapeHtml(params.accentHex)}; padding: 28px; }
-    .badge { font-size: 12px; font-weight: 600; color: ${escapeHtml(params.accentHex)}; letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 10px; }
-    h1 { font-size: 26px; font-weight: 600; margin: 0 0 12px; line-height: 1.2; }
-    p { font-size: 14px; line-height: 1.6; color: #c8cacd; margin: 0; }
-    .meta { margin: 22px 0; padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.16); border-bottom: 1px solid rgba(255,255,255,0.16); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px; }
-    dt { font-size: 11px; color: #b0b2b4; }
-    dd { margin: 4px 0 0; color: #ffffff; font-weight: 500; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #F0F7FA; color: #1A2530; display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; }
+    .card { width: 100%; max-width: 480px; background: #FFFFFF; border: 1px solid #E1EFF4; border-top: 4px solid ${escapeHtml(params.accentHex)}; border-radius: 16px; box-shadow: 0 8px 24px rgba(26, 37, 48, 0.06); padding: 30px; }
+    .badge { font-size: 12px; font-weight: 700; color: ${escapeHtml(params.accentHex)}; letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 10px; }
+    h1 { font-size: 26px; font-weight: 600; margin: 0 0 12px; line-height: 1.2; color: #1A2530; }
+    p { font-size: 14px; line-height: 1.6; color: #5A6B7C; margin: 0; }
+    .meta { margin: 22px 0; padding: 16px 0; border-top: 1px solid #E1EFF4; border-bottom: 1px solid #E1EFF4; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px; }
+    dt { font-size: 11px; color: #5A6B7C; }
+    dd { margin: 4px 0 0; color: #1A2530; font-weight: 600; }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid rgba(255,255,255,0.28); color: #ffffff; background: #141416; }
-    .btn.primary { background: #B7838B; border-color: #B7838B; color: #141416; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; font-size: 13px; font-weight: 600; text-decoration: none; border-radius: 999px; border: 1px solid #E1EFF4; color: #1A2530; background: #F0F7FA; }
+    .btn.primary { background: #489FB5; border-color: #489FB5; color: #FFFFFF; }
   </style>
 </head>
 <body>
@@ -580,7 +580,7 @@ async function createApp() {
             title: 'Invalid Decision Link',
             heading: 'Could not verify this action',
             badge: 'Security Check',
-            accentHex: '#D9A7AF',
+            accentHex: '#DC2626',
             body: verification.error,
             appHomeUrl: baseUrl,
           })
@@ -646,7 +646,7 @@ async function createApp() {
               title: 'Registration Not Found',
               heading: 'Appointment record not found',
               badge: 'Rehnuma Cosmos Hospital',
-              accentHex: '#B7838B',
+              accentHex: '#489FB5',
               body: `We could not find registration ${verification.ref}. It may have already been removed in the Admin Desk.`,
               appHomeUrl: baseUrl,
             })
@@ -671,7 +671,7 @@ async function createApp() {
             title: isAccepted ? 'Registration Accepted' : 'Registration Rejected',
             heading: isAccepted ? 'Registration Accepted' : 'Registration Rejected',
             badge: isAccepted ? 'Patient Notified Live' : 'Patient Notified Live',
-            accentHex: isAccepted ? '#B7838B' : '#D9A7AF',
+            accentHex: isAccepted ? '#489FB5' : '#DC2626',
             body: isAccepted
               ? `The patient’s live status screen now shows Accepted. Tap below to send the confirmation message directly to the patient’s WhatsApp number as well.`
               : `The patient’s live status screen now shows Rejected. Tap below to send the update directly to the patient’s WhatsApp number so they can reschedule.`,
@@ -693,7 +693,7 @@ async function createApp() {
             title: 'Action Error',
             heading: 'Unable to update right now',
             badge: 'Rehnuma Cosmos Hospital',
-            accentHex: '#D9A7AF',
+            accentHex: '#DC2626',
             body: 'Please open the Admin Desk to accept or reject this registration.',
             appHomeUrl: baseUrl,
           })

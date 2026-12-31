@@ -1,5 +1,6 @@
 import { Phone } from 'lucide-react';
 import { LiquidText } from '../components/LiquidText';
+import { FacilityIcon } from '../components/MedicalIcons';
 import { ScrollReveal, TiltCard } from '../components/MotionPrimitives';
 import { FACILITIES, HOSPITAL_INFO, RouteId } from '../data/hospital';
 
@@ -11,20 +12,20 @@ export function FacilitiesPage({ onNavigate }: FacilitiesPageProps) {
   return (
     <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
       <ScrollReveal direction="up">
-        <p className="text-sm font-medium text-[#B7838B]">Infrastructure and estimates</p>
-        <h1 className="mt-3 font-display text-4xl font-medium leading-tight tracking-tight text-[#FFFFFF] sm:text-5xl">
+        <p className="text-sm font-semibold text-[#489FB5]">Infrastructure and estimates</p>
+        <h1 className="mt-3 font-display text-4xl font-semibold leading-tight tracking-tight text-[#1A2530] sm:text-5xl">
           <LiquidText
             text="Charges & Facilities"
-            color="#FFFFFF"
-            highlight="#F5E6E8"
-            accentColor="#B7838B"
-            lastWordTint="#B7838B"
+            color="#1A2530"
+            highlight="#C4E4EC"
+            accentColor="#489FB5"
+            lastWordTint="#358399"
             viscosity={0.5}
             priority
-            textClassName="font-display font-medium tracking-tight"
+            textClassName="font-display font-semibold tracking-tight"
           />
         </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#B0B2B4]">
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#5A6B7C]">
           Review the clinical facilities available on site and how fee estimates are shared with patients prior to consultation or admission.
         </p>
       </ScrollReveal>
@@ -32,29 +33,29 @@ export function FacilitiesPage({ onNavigate }: FacilitiesPageProps) {
       <ScrollReveal direction="left" delayMs={60}>
         <section
           aria-labelledby="charges-heading"
-          className="mt-12 grid grid-cols-1 gap-8 border border-[rgba(20,20,22,0.2)] bg-[#B0B2B4] p-7 text-[#141416] sm:p-10 lg:grid-cols-12 lg:items-center"
+          className="mt-12 grid grid-cols-1 gap-8 rounded-2xl border border-[#C4E4EC] bg-gradient-to-br from-[#E8F4F8] to-[#FFFFFF] p-7 text-[#1A2530] shadow-[0_8px_24px_rgba(26,37,48,0.06)] sm:p-10 lg:grid-cols-12 lg:items-center"
         >
           <div className="lg:col-span-7">
-            <p className="text-sm font-semibold text-[#141416]/75">Fee schedule guidance</p>
+            <p className="text-sm font-semibold text-[#489FB5]">Fee schedule guidance</p>
             <h2
               id="charges-heading"
-              className="mt-2 font-display text-3xl font-medium text-[#141416]"
+              className="mt-2 font-display text-3xl font-semibold text-[#1A2530]"
             >
               <LiquidText
                 text="Charges are not published online"
-                color="#141416"
-                highlight="#FFFFFF"
-                accentColor="#B7838B"
+                color="#1A2530"
+                highlight="#C4E4EC"
+                accentColor="#489FB5"
                 viscosity={0.56}
                 trailLength={6}
                 compact
-                textClassName="font-display font-medium"
+                textClassName="font-display font-semibold"
               />
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#141416]/85 sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-[#5A6B7C] sm:text-base">
               Consultation, diagnostic, maternity, ward, and treatment charges vary based on clinical requirements and attending physician assessment. We do not publish fixed placeholder prices here. Please call hospital reception directly for an accurate estimate before your visit.
             </p>
-            <p className="mt-3 text-sm font-medium text-[#141416]">
+            <p className="mt-3 text-sm font-semibold text-[#1A2530]">
               Credit card and contactless NFC payments are accepted at the billing desk.
             </p>
           </div>
@@ -64,10 +65,10 @@ export function FacilitiesPage({ onNavigate }: FacilitiesPageProps) {
               <a
                 key={phone.display}
                 href={phone.href}
-                className="flex items-center justify-between border border-[#141416] bg-[#141416] px-5 py-4 text-sm font-medium tabular-nums text-[#FFFFFF] transition-colors hover:border-[#B7838B] hover:text-[#B7838B]"
+                className="flex items-center justify-between rounded-full bg-[#489FB5] px-6 py-4 text-sm font-semibold tabular-nums text-[#FFFFFF] shadow-[0_6px_16px_rgba(72,159,181,0.25)] transition-colors hover:bg-[#358399]"
               >
                 <span>Call {phone.display}</span>
-                <Phone className="h-4 w-4 text-[#B7838B]" />
+                <Phone className="h-4 w-4 text-[#FFFFFF]" />
               </a>
             ))}
             <a
@@ -76,7 +77,7 @@ export function FacilitiesPage({ onNavigate }: FacilitiesPageProps) {
                 e.preventDefault();
                 onNavigate('contact');
               }}
-              className="block pt-2 text-sm font-medium text-[#141416]/85 transition-colors hover:text-[#141416]"
+              className="block pt-2 text-center text-sm font-semibold text-[#489FB5] transition-colors hover:text-[#358399] lg:text-left"
             >
               Or send a billing estimate enquiry through Contact
             </a>
@@ -86,24 +87,24 @@ export function FacilitiesPage({ onNavigate }: FacilitiesPageProps) {
 
       <section className="mt-16" aria-labelledby="facilities-list-heading">
         <ScrollReveal direction="up">
-          <div className="border-b border-[rgba(255,255,255,0.3)] pb-6">
+          <div className="border-b border-[#E1EFF4] pb-6">
             <h2
               id="facilities-list-heading"
-              className="font-display text-3xl font-medium text-[#FFFFFF]"
+              className="font-display text-3xl font-semibold text-[#1A2530]"
             >
               <LiquidText
                 text="On-campus facilities"
-                color="#FFFFFF"
-                highlight="#F5E6E8"
-                accentColor="#B7838B"
-                lastWordTint="#B7838B"
+                color="#1A2530"
+                highlight="#C4E4EC"
+                accentColor="#489FB5"
+                lastWordTint="#358399"
                 viscosity={0.54}
                 trailLength={6}
                 compact
-                textClassName="font-display font-medium"
+                textClassName="font-display font-semibold"
               />
             </h2>
-            <p className="mt-2 text-sm text-[#B0B2B4]">
+            <p className="mt-2 text-sm text-[#5A6B7C]">
               Eight core clinical, diagnostic, access, and payment capabilities available at {HOSPITAL_INFO.name}.
             </p>
           </div>
@@ -117,37 +118,30 @@ export function FacilitiesPage({ onNavigate }: FacilitiesPageProps) {
               delayMs={(idx % 4) * 60}
             >
               <TiltCard
-                maxTilt={5}
-                className="h-full border border-[rgba(255,255,255,0.3)] bg-[#1b1b1e] p-6 hover:border-[#B7838B] hover:bg-[#222226]"
+                maxTilt={4}
+                className="h-full rounded-2xl border border-[#E1EFF4] bg-[#FFFFFF] p-6 text-center shadow-[0_8px_24px_rgba(26,37,48,0.06)] hover:border-[#82C0CC] hover:shadow-[0_14px_34px_rgba(26,37,48,0.10)]"
               >
-                <div className="flex h-full flex-col justify-between">
-                  <div>
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span
-                        className={`text-xs font-medium tabular-nums ${
-                          idx % 2 === 0 ? 'text-[#B7838B]' : 'text-[#B7838B]'
-                        }`}
-                      >
-                        {item.number}
-                      </span>
-                      <span className="text-xs text-[#B0B2B4]">{item.category}</span>
-                    </div>
-                    <h3 className="mt-4 font-display text-xl font-medium text-[#FFFFFF]">
-                      <LiquidText
-                        text={item.title}
-                        color="#FFFFFF"
-                        highlight="#F5E6E8"
-                        accentColor="#B7838B"
-                        viscosity={0.55}
-                        trailLength={5}
-                        compact
-                        textClassName="font-display font-medium"
-                      />
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#B0B2B4]">
-                      {item.detail}
-                    </p>
-                  </div>
+                <div className="flex h-full flex-col items-center">
+                  <FacilityIcon id={item.id} />
+                  <p className="mt-3 text-xs font-semibold text-[#82C0CC]">
+                    {item.category} · {item.number}
+                  </p>
+                  <h3 className="mt-2 font-display text-xl font-semibold text-[#1A2530]">
+                    <LiquidText
+                      text={item.title}
+                      color="#1A2530"
+                      highlight="#C4E4EC"
+                      accentColor="#489FB5"
+                      align="center"
+                      viscosity={0.55}
+                      trailLength={5}
+                      compact
+                      textClassName="font-display font-semibold"
+                    />
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#5A6B7C]">
+                    {item.detail}
+                  </p>
                 </div>
               </TiltCard>
             </ScrollReveal>
